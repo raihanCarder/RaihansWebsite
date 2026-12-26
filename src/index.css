@@ -138,6 +138,8 @@ main.wide {
   top: -1px;
 }
 .terminal-path span {
+  display: inline-block;
+  max-width: 100%;
   color: var(--text);
 }
 .profile .topline {
@@ -488,6 +490,17 @@ dt {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem 1rem;
 }
+@media (min-width: 901px) {
+  .folder-groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid:has(.folder:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.grid:has(.folder:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
 .scroll-area::-webkit-scrollbar {
   width: 7px;
 }
@@ -616,10 +629,6 @@ dt {
 .stack {
   max-width: 80ch;
   text-wrap: balance;
-}
-.metadata {
-  color: var(--muted);
-  font-size: 0.9em;
 }
 
 footer {

@@ -13,7 +13,7 @@ import { BackLink } from "./Controls";
 import { HobbyGallery } from "./HobbyGallery";
 import { ContactIcon } from "./ContactIcon";
 import { contacts, skills, type ProfilePage } from "./content";
-import { projects } from "./projects";
+import { projectFolders, projects } from "./projects";
 import portrait from "./portrait.txt?raw";
 import rocket from "../specs/assets/logos/rocket-logo.jpeg";
 import uoft from "../specs/assets/logos/uoft.ico";
@@ -220,10 +220,7 @@ export default function Home({ showBack }: { showBack: boolean }) {
               <ChevronRight className="chevron" aria-hidden="true" />
             </h2>
             <div className="branch samples">
-              {projects
-                .slice(0, 3)
-                .map((p) => p.title)
-                .join("  ·  ")}
+              {projectFolders.map((folder) => folder.title).join("  ·  ")}
             </div>
           </Link>
         </section>

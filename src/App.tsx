@@ -2,8 +2,8 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useLayoutEffect, useRef } from "react";
 import { Navigate, useLocation, useNavigate, useNavigationType } from "react-router";
-import { actions, resumeLink, profilePage } from "./content";
-import { projects } from "./projects";
+import { pageTitle, resumeLink, profilePage } from "./content";
+import { projectFolders, projects } from "./projects";
 import { Directory, Detail } from "./ProjectPages";
 import { Help, Prompt, Theme, BackLink } from "./Controls";
 import { focusControl, useKeyboard } from "./navigation";
@@ -40,31 +40,42 @@ export default function App() {
   const path = location.pathname.replace(/\/+$/, "") || "/";
   const state: PageState = location.state ?? {};
   const section = profilePage(path);
-  const directory = path === "/projects";
-  const detail = path.startsWith("/projects/");
+  const folder = projectFolders.find((item) => item.path === path);
+  const directory = path === "/projects" || !!folder;
+  const detail = path.startsWith("/projects/") && !folder;
   const utility = path === "/theme" || path === "/help";
   const framed = directory || detail || section || utility;
-  const project = projects.find((item) => "/projects/" + item.slug === path);
+  const project = projects.find((item) => item.path === path);
+  const parent = project ? path.slice(0, path.lastIndexOf("/")) : "/projects";
   const previous = useRef<PageState & { path: string }>({ path: "" });
-  const directoryScroll = useRef(0);
-  const title = detail
-    ? (project?.title ?? "Project not found")
-    : actions.find((a) => a.path === path)?.label;
+  const directoryScroll = useRef<Record<string, number>>({});
   const origin = state.origin ?? "/";
 
   useLayoutEffect(() => {
-    document.title = title ? title + " | Raihan Carder" : "Raihan Carder | Portfolio";
+    const title = pageTitle(path);
+    document.title = title;
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", "https://raihancarder.com" + path);
+  }, [path]);
+
+  useLayoutEffect(() => {
     const { path: from, origin: backTo, opener } = previous.current;
     previous.current = { path, origin: state.origin, opener: state.opener };
     if (!from && path !== "/contact") return;
     const returning = navigation === "POP";
     const target = returning ? (path === backTo ? opener : undefined) : state.focus;
     if (directory) {
-      const slug = projects.find((item) => from === "/projects/" + item.slug)?.slug;
       const grid = document.querySelector<HTMLElement>(".grid");
-      if (grid) grid.scrollTop = slug || target ? directoryScroll.current : 0;
+      const visited = Array.from(document.querySelectorAll<HTMLAnchorElement>(".folder")).find(
+        (link) => link.pathname === from,
+      );
+      if (grid) grid.scrollTop = visited || target ? (directoryScroll.current[path] ?? 0) : 0;
       focusControl(
-        document.getElementById(target || slug || "") ??
+        (target && document.getElementById(target)) ||
+          visited ||
           document.querySelector<HTMLElement>(".folder"),
       );
     } else if (target) {
@@ -93,7 +104,6 @@ export default function App() {
     location.key,
     navigation,
     path,
-    title,
     section,
     directory,
     detail,
@@ -110,7 +120,7 @@ export default function App() {
 
   function up() {
     if (utility) back();
-    else if (detail) navigate("/projects");
+    else if (detail || folder) navigate(parent);
     else if (path !== "/") navigate("/");
   }
 
@@ -133,6 +143,10 @@ export default function App() {
     } else navigate(to);
   }
 
+  if (detail && !project) {
+    const legacy = projects.find((item) => "/projects/" + item.slug === path);
+    if (legacy) return <Navigate replace to={{ ...location, pathname: legacy.path }} />;
+  }
   if (path === "/" && location.hash) {
     const legacy: Record<string, string> = {
       school: "/education",
@@ -152,14 +166,16 @@ export default function App() {
             <TerminalPath path={path} />
             {directory ? (
               <Directory
+                key={path}
+                folder={folder}
                 onScroll={(top) => {
-                  directoryScroll.current = top;
+                  directoryScroll.current[path] = top;
                 }}
               />
             ) : section ? (
               <SectionPage title={section} />
             ) : detail ? (
-              <Detail project={project} />
+              <Detail project={project} parent={parent} />
             ) : (
               <>
                 <header className="topline">

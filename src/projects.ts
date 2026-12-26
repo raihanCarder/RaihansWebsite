@@ -14,8 +14,7 @@ export const projects = [
     title: "feel",
     category: "Interactive Health Tech",
     timeline: "October 2026",
-    status: "Hackathon build",
-    type: "hackathon",
+    folder: "hackathons",
     summary: "Map pain on a 3D body and share changes with your doctor.",
     description:
       "Paint four distinct sensations on a rotatable body, replay daily check-ins, and compare changes across 45 body regions. Custom shaders distinguish each sensation. Evidence-validated Gemini summaries and printable reports help you prepare for appointments.",
@@ -47,8 +46,7 @@ export const projects = [
     title: "Check-In Champions",
     category: "Gamified Travel",
     timeline: "July 2026",
-    status: "Award winner",
-    type: "hackathon, award",
+    folder: "awards",
     summary: "Discover hotels through collectible football cards and multiplayer duels.",
     description:
       "Open destination packs drawn from live hotel inventory, compete in World Cup-style tournaments, and book recommended stays. Gemini summarizes the options and ElevenLabs provides match commentary.",
@@ -87,8 +85,7 @@ export const projects = [
     title: "EcoHome Studio",
     category: "AI Design",
     timeline: "May 2026",
-    status: "Hackathon build",
-    type: "hackathon",
+    folder: "hackathons",
     summary: "Turn a design brief into a 3D home, floor plan and sustainability score.",
     description:
       "Studio Mode lets you refine materials, roof type, and eco features after the initial concept is generated.",
@@ -112,8 +109,7 @@ export const projects = [
     title: "Beacon",
     category: "Community Support",
     timeline: "March 2026",
-    status: "Completed",
-    type: "hackathon",
+    folder: "hackathons",
     summary: "Find nearby food, shelter, health and legal services.",
     description:
       "Beacon uses your location to surface trusted providers, then helps you build a longer-term stability plan grounded in local services.",
@@ -147,8 +143,7 @@ export const projects = [
     title: "Argus",
     category: "GovTech",
     timeline: "February 2026",
-    status: "Live product",
-    type: "hackathon",
+    folder: "hackathons",
     summary: "Match startups with early government contracting opportunities.",
     description:
       "Argus spots opportunities before agencies issue requests for proposals. It ranks startup matches using live signals and suggests next steps.",
@@ -176,8 +171,7 @@ export const projects = [
     title: "SeniCare",
     category: "Healthcare",
     timeline: "February 2026",
-    status: "Award winner",
-    type: "hackathon, award",
+    folder: "awards",
     summary: "Turn remote check-ins with seniors into summaries for clinicians.",
     description:
       "A guided screening conversation and camera-based biomarker signals help clinicians triage each check-in.",
@@ -203,8 +197,7 @@ export const projects = [
     title: "Smart Air",
     category: "Healthcare",
     timeline: "Sept 2025 - Dec 2025",
-    status: "Completed",
-    type: "coursework",
+    folder: "school",
     summary: "Help kids practise using an inhaler and track asthma symptoms.",
     description:
       "The Android app supports asthma education, inhaler practice, symptom logs, and parent-approved sharing with clinicians.",
@@ -224,8 +217,7 @@ export const projects = [
     title: "Music4You",
     category: "Music Platform",
     timeline: "Dec 2025 - Apr 2026",
-    status: "Completed",
-    type: "personal",
+    folder: "personal",
     summary: "Rate music and meet people who share your taste.",
     description: "Discover new music through other listeners’ ratings and shared listening tastes.",
     image: music4youImage,
@@ -244,8 +236,7 @@ export const projects = [
     title: "Ez Form",
     category: "Accessibility",
     timeline: "January 2026",
-    status: "Hackathon build",
-    type: "hackathon",
+    folder: "hackathons",
     summary: "Fill out PDF forms by answering questions aloud.",
     description:
       "Ez Form extracts the fields in a PDF, reads each question aloud, and captures spoken responses to generate the completed form.",
@@ -264,6 +255,18 @@ export const projects = [
       },
     ],
   },
-];
+].map((project) => ({
+  ...project,
+  path: `/projects/${project.folder}/${project.slug}`,
+}));
 
 export type Project = (typeof projects)[number];
+
+export const projectFolders = ["Awards", "Hackathons", "Personal", "School"].map((title) => {
+  const slug = title.toLowerCase();
+  const entries = projects.filter((project) => project.folder === slug);
+  const summary = entries.length === 1 ? "1 project" : entries.length + " projects";
+  return { slug, title, path: "/projects/" + slug, entries, summary };
+});
+
+export type ProjectFolder = (typeof projectFolders)[number];

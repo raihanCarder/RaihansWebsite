@@ -2,51 +2,62 @@ import { Link } from "react-router";
 import { BackLink } from "./Controls";
 import { ContactIcon } from "./ContactIcon";
 import { FolderArt, Trophy } from "./PixelArt";
-import { projects, type Project } from "./projects";
+import { projectFolders, type Project, type ProjectFolder } from "./projects";
 
-export function Directory({ onScroll }: { onScroll: (top: number) => void }) {
+export function Directory({
+  folder,
+  onScroll,
+}: {
+  folder?: ProjectFolder;
+  onScroll: (top: number) => void;
+}) {
+  const items = folder ? folder.entries : projectFolders;
   return (
     <>
       <header className="topline">
-        <BackLink />
-        <h1>{projects.length} projects</h1>
+        <BackLink to={folder ? "/projects" : "/"} />
+        <h1>{folder?.summary ?? items.length + " folders"}</h1>
       </header>
       <div
-        className="grid scroll-area"
+        className={folder ? "grid scroll-area" : "grid scroll-area folder-groups"}
         onScroll={(event) => onScroll(event.currentTarget.scrollTop)}
       >
-        {projects.map(({ slug, title, summary, award }) => (
-          <Link
-            key={slug}
-            className="folder"
-            id={slug}
-            to={"/projects/" + slug}
-            aria-labelledby={slug + "-title"}
-            aria-describedby={slug + "-summary"}
-          >
-            <FolderArt slug={slug} />
-            <h2 id={slug + "-title"}>{title}</h2>
-            <div id={slug + "-summary"}>
-              <p>{summary}</p>
-              {award && (
-                <span className="prize">
-                  <Trophy />
-                  {award}
-                </span>
-              )}
-            </div>
-          </Link>
-        ))}
+        {items.map((item) => {
+          const { slug, title, path, summary } = item;
+          const award = "award" in item && item.award;
+          return (
+            <Link
+              key={slug}
+              className="folder"
+              id={slug}
+              to={path}
+              aria-labelledby={slug + "-title"}
+              aria-describedby={slug + "-summary"}
+            >
+              <FolderArt slug={slug} />
+              <h2 id={slug + "-title"}>{title}</h2>
+              <div id={slug + "-summary"}>
+                <p>{summary}</p>
+                {award && (
+                  <span className="prize">
+                    <Trophy />
+                    {award}
+                  </span>
+                )}
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </>
   );
 }
 
-export function Detail({ project }: { project?: Project }) {
+export function Detail({ project, parent }: { project?: Project; parent: string }) {
   return (
     <>
       <header className="topline">
-        <BackLink to="/projects" />
+        <BackLink to={parent} />
         <span>{project?.timeline}</span>
       </header>
       <article className="scroll-area project-page" key={project?.slug}>
@@ -100,9 +111,6 @@ export function Detail({ project }: { project?: Project }) {
               </h2>
               <p className="stack">{project.skills.join(" · ")}</p>
               <p className="description">{project.description}</p>
-              <p className="metadata">
-                Type: {project.type} · Status: {project.status}
-              </p>
             </div>
           </>
         )}

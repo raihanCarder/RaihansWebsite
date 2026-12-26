@@ -4,7 +4,7 @@
 
 Run `npm ci` and `npm run dev` to preview locally. Use `npm run build` and `npm run preview` to serve the production build.
 
-The React app uses clean URLs. The Vercel rewrite serves `index.html` for direct visits to routes such as `/projects/feel`. The production build imports the assets it uses from `specs/assets/`.
+Vite generates HTML with [page-specific titles](specs/about.md#page-titles-and-social-previews) for direct visits and link previews. Vercel serves these files at clean URLs such as `/projects/hackathons/feel` and falls back to the home page for React to handle redirects and unknown routes. The production build imports the assets it uses from `specs/assets/`.
 
 ## Linting and formatting
 

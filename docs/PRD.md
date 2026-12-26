@@ -37,7 +37,7 @@ The sketch shows the default desktop layout. Bracketed labels mark the positions
             Software Developer Intern
   ────────────────────────────────────────────────────────────
   Projects (9)                                               ›
-  └─ feel  ·  Check-In Champions  ·  EcoHome Studio
+  └─ Awards  ·  Hackathons  ·  Personal  ·  School
   ────────────────────────────────────────────────────────────
   Skills                                                     ›
   ────────────────────────────────────────────────────────────
@@ -54,14 +54,17 @@ The terminal frame stays in place as visitors move between pages. Its top border
 | Terminal path                 | Browser URL path            | What opens                                                                                         |
 | ----------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | `~`                           | `/`                         | The stacked home profile and section summaries                                                     |
-| `~/projects`                  | `/projects`                 | A visual directory of all nine projects                                                            |
-| `~/projects/feel`             | `/projects/feel`            | The full page for **feel**. Each project has its own [path](../specs/projects.md#folder-previews). |
+| `~/projects`                  | `/projects`                 | Four folders in this order — Awards, Hackathons, Personal and School                               |
+| `~/projects/hackathons`       | `/projects/hackathons`      | Projects in Hackathons. Each [folder](../specs/projects.md#project-folders) has a shareable path.  |
+| `~/projects/hackathons/feel`  | `/projects/hackathons/feel` | The full page for **feel**. Each project has its own [path](../specs/projects.md#folder-previews). |
 | `~/education`, `~/experience` | `/education`, `/experience` | Separate pages for education and work experience                                                   |
 | `~/skills`, `~/hobbies`       | `/skills`, `/hobbies`       | Separate pages for grouped skills and the hobbies gallery                                          |
 
-Every subpage has a visible `← Back` link. From a project it returns to the folder grid. From Education, Experience, Skills, Hobbies and the directory it returns home and focuses the corresponding link. Help and Theme return to their opener, with Home as the fallback for direct visits.
+A project URL includes its containing folder. Redirect previous links such as `/projects/feel` to `/projects/hackathons/feel`.
 
-Each page has a shareable URL and distinct document title. Opening a link, entering a command or pressing Enter on a folder leads to the same destination. Support direct loads, refresh and browser Back/Forward. On return to the directory, restore the previous scroll position and focus the folder just visited. For an unknown project, show “Project not found” with links to Projects and Home.
+Every subpage has a visible `← Back` link. From a project it returns to the folder containing that project, even on a direct visit. From a group of projects it returns to the four folders. From Education, Experience, Skills, Hobbies and the directory it returns home and focuses the corresponding link. Help and Theme return to their opener, with Home as the fallback for direct visits.
+
+Each page has a shareable URL. Use `Page name | Raihan Carder` for the [document and social preview titles](../specs/about.md#page-titles-and-social-previews). Opening a link, entering a command or pressing Enter on a folder leads to the same destination. Support direct loads, refresh and browser Back/Forward. On return to either grid, restore the previous scroll position and focus the folder just visited. For an unknown project, show “Project not found” with links to Projects and Home.
 
 ## Home content and interactions
 
@@ -70,7 +73,7 @@ Each page has a shareable URL and distinct document title. Opening a link, enter
 | [About me](../specs/about.md)        | Name, introduction, location, portrait and icons on all five [contact links](../specs/contact.md) | Resume downloads the PDF. Profile links open their named destinations. Email opens a message addressed to Raihan.                    |
 | [Education](../specs/education.md)   | UofT logo, school, degree, 3rd year and 2024 – Present                                            | Show the same dates and year of study alongside the specialization, campus and coursework.                                           |
 | [Experience](../specs/experience.md) | Rocket logo, Rocket Innovation Studio (Rocket Companies), role and dates                          | Open the Experience page with the role description and a link to [Rocket Innovation Studio](https://www.rocketinnovationstudio.ca/). |
-| [Projects](../specs/projects.md)     | Total count and the first three titles in portfolio order                                         | Open `~/projects`. The entire row, including the sample titles, is one link to the directory.                                        |
+| [Projects](../specs/projects.md)     | Total project count and all four folder names in directory order                                  | Open `~/projects`. The entire row, including the folder names, is one link to the directory.                                         |
 | [Skills](../specs/skills.md)         | Section heading and code icon                                                                     | Show the five categories in the skills spec without links. Preserve the resume order of both categories and items.                   |
 | [Hobbies](../specs/hobbies.md)       | Section heading and mountain icon                                                                 | Show a three-page ASCII gallery with personal captions.                                                                              |
 
@@ -86,48 +89,35 @@ Centre the previous and next buttons around the page count below the captions. C
 
 ## Projects directory
 
-**Approved visual direction** — Selecting Projects replaces the home profile with a Finder-style grid of pixel-art folders inside the terminal. The sketch shows two of the nine folders with keyboard focus on **feel**.
+Selecting Projects opens four pixel-art folders in the terminal. Show the project count under each name. Each project appears in exactly one [folder](../specs/projects.md#project-folders). Both winners belong only to Awards.
 
 ```text
 ╭─ ~/projects ───────────────────────────────────────────────╮
-│ ← Back                                          9 projects │
+│ ← Back                                           4 folders │
 │                                                            │
-│       ╭─────╮                       ╭─────╮                │
-│       │     ╰──────╮                │     ╰──────╮         │
-│       │            │                │            │         │
-│       ╰────────────╯                ╰────────────╯         │
-│          ❯ feel                 Check-In Champions         │
-│   Map pain on a 3D body         Discover hotels through    │
-│   and share changes with        collectible football       │
-│   your doctor.                  cards and multiplayer      │
-│                                 duels.                     │
-│                                 ★ Stay22 API winner        │
+│    [Trophy]        [Code]        [Person]         [Cap]    │
+│    ❯ Awards      Hackathons      Personal        School    │
+│   2 projects     5 projects      1 project      1 project  │
 ╰────────────────────────────────────────────────────────────╯
 
   ❯ Jump to a section…                      [Theme]   [Help]
   ⌨ Fully navigable with keyboard
 ```
 
-- Draw each folder with crisp, stepped edges, a raised tab, a sheet of paper peeking out and a front flap in the active theme colour. Centre a dark pixel icon on the flap and reuse it on the project page.
-- Centre a bold title and a short description below each folder. Leave open space between folders. Only the keyboard-focused item gets the accent outline, tinted background and `❯` marker beside its title.
-- Lay out three columns on wide screens, two when space allows and one on narrow phones. Keep portfolio order and let text wrap. Use compact folders. If the grid overflows, scroll it inside the frame so Back, the prompt and the keyboard hint remain visible. Show all nine without pagination. Give both winners a gold pixel trophy and a [short award label](../specs/projects.md#folder-previews) visible without hover in every theme.
-- Make the folder, title, summary and award a single link. One click, tap or Enter opens the project page. Arrow keys move focus without opening a folder. Use the title as the accessible name and associate the summary and award as its description.
-
-| Left folder       | Middle folder                 | Right folder             |
-| ----------------- | ----------------------------- | ------------------------ |
-| feel · Heart      | Check-In Champions · Football | EcoHome Studio · House   |
-| Beacon · Map pin  | Argus · Radar                 | SeniCare · Medical cross |
-| Smart Air · Lungs | Music4You · Music note        | Ez Form · Document       |
+- Draw each folder with crisp, stepped edges, a raised tab, a sheet of paper peeking out and a front flap in the active theme colour. Centre a dark pixel icon on the flap. Reuse project icons on their detail pages.
+- Opening a group shows its projects in portfolio order. Centre a bold title and short summary below each project folder. Give both winners a gold pixel trophy and a [short award label](../specs/projects.md#folder-previews) visible without hover in every theme.
+- On wide screens, use four columns for the groups and up to three for projects. Reduce to two columns when space is limited and one on narrow phones. Centre a single project. Scroll overflowing grids inside the frame so Back, the prompt and the keyboard hint remain visible.
+- Make each folder and its text a single link. One click, tap or Enter opens it. Use the title as the accessible name and associate the count or summary and award as its description. Only the keyboard-focused item gets the accent outline, tinted background and `❯` marker beside its title.
 
 ### Inside a project
 
-Keep the terminal frame, path, prompt and keyboard hint in place. Put “← Back” at the upper left and the project dates at the upper right. When the project information exceeds the available height, scroll the overview, links, screenshot, award, stack, description and metadata together inside the frame. Keep Back and the dates above this scrolling area and the search bar below it.
+Keep the terminal frame, path, prompt and keyboard hint in place. Put “← Back” at the upper left and the project dates at the upper right. When the project information exceeds the available height, scroll the overview, links, screenshot, award, stack and description together inside the frame. Keep Back and the dates above this scrolling area and the search bar below it.
 
 On desktop, use the left two-fifths for the folder icon, title, category, summary and underlined project links. Give the [original screenshot](../specs/assets.md#project-previews) the wider right column and preserve its aspect ratio. On mobile, stack the screenshot below the summary and links. Only offer a demo where a URL exists.
 
-Below a dashed divider, show the complete award name beside a gold trophy when applicable, followed by a `❯ Tech stack` heading and the technologies. Include the remaining project description, type and status without repeating the summary.
+Below a dashed divider, show the complete award name beside a gold trophy when applicable, followed by a `❯ Tech stack` heading and the technologies. End with the remaining project description without repeating the summary. Omit the Type and Status line.
 
-For example, `~/projects/check-in-champions` pairs the football folder and GitHub and Devpost links with the [match screenshot](../specs/assets/projects/check-in-champions.jpg). The short “Stay22 API winner” label from the directory becomes the [full award name](../specs/projects.md#check-in-champions) here.
+For example, `~/projects/awards/check-in-champions` pairs the football folder and GitHub and Devpost links with the [match screenshot](../specs/assets/projects/check-in-champions.jpg). The short “Stay22 API winner” label from the directory becomes the [full award name](../specs/projects.md#check-in-champions) here.
 
 ## Terminal controls
 
@@ -140,7 +130,9 @@ Directly below the input, show a small Lucide `Keyboard` icon followed by **Full
 | `/home`, `/about`                                  | Home in Help                  | Return to the introduction at `~`.                                                                                                                        |
 | `/education`, `/experience`, `/skills`, `/hobbies` | Corresponding heading         | Open the separate page and focus its title.                                                                                                               |
 | `/projects`                                        | Projects link                 | Open the folder grid at `~/projects`.                                                                                                                     |
-| `/projects/feel`                                   | The **feel** folder           | Open that project's page. Accept the same pattern for every [project path](../specs/projects.md#folder-previews).                                         |
+| `/projects/awards`, `/projects/hackathons`         | Awards and Hackathons folders | Open the selected group of projects.                                                                                                                      |
+| `/projects/personal`, `/projects/school`           | Personal and School folders   | Open the selected group of projects.                                                                                                                      |
+| `/projects/hackathons/feel`                        | The **feel** folder           | Open that project's page. Accept the same pattern for every [project path](../specs/projects.md#folder-previews).                                         |
 | `/back` (alias `/up`)                              | ← Back                        | Go to the parent directory. At home, stay at `~`.                                                                                                         |
 | `/resume`                                          | Resume link                   | Download `Raihan_Carder_Resume.pdf`.                                                                                                                      |
 | `/contact`                                         | Profile contact links         | Return home and focus Email. Keep the existing `/contact` URL working the same way.                                                                       |
@@ -153,17 +145,17 @@ An unknown command keeps the visitor’s place and offers Help. Commands run loc
 
 Visitors can explore the entire portfolio using the arrow keys, Enter and Escape without typing a command. On the first Down press from the page background, focus the first visible action. Up from the background starts at the last visible control. Leave focus unset on initial load.
 
-| Keys                | Behaviour                                                                                                                                                                                                                                     |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ↓ / ↑               | Outside the grid, move to the next or previous visible control in reading order, including Back, section headings, project actions, the prompt, Theme and Help. Skip hidden content and stop at the ends.                                     |
-| → / ←               | Within a row of links or buttons, move right or left between controls.                                                                                                                                                                        |
-| Page Up / Page Down | Scroll through longer content while the search bar remains visible.                                                                                                                                                                           |
-| Enter               | Activate the focused link or button or confirm the highlighted choice. Space also activates buttons.                                                                                                                                          |
-| Escape              | Dismiss an open list or menu first and restore focus to its opener. Otherwise go up from project detail to its folder, or from the directory to the Projects link on home. From a profile page, return home and focus the corresponding link. |
+| Keys                | Behaviour                                                                                                                                                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ↓ / ↑               | Outside the grid, move to the next or previous visible control in reading order, including Back, section headings, project actions, the prompt, Theme and Help. Skip hidden content and stop at the ends.                                                 |
+| → / ←               | Within a row of links or buttons, move right or left between controls.                                                                                                                                                                                    |
+| Page Up / Page Down | Scroll through longer content while the search bar remains visible.                                                                                                                                                                                       |
+| Enter               | Activate the focused link or button or confirm the highlighted choice. Space also activates buttons.                                                                                                                                                      |
+| Escape              | Dismiss an open list or menu first and restore focus to its opener. Otherwise go up one level from project to group, group to Projects, or Projects to the home link for that section. From a profile page, return home and focus the corresponding link. |
 
-**Inside the folder grid**, focus the first folder on entry from home. Left and Right move one folder across the row without wrapping. Up and Down move one visible row in the same column, choosing the nearest folder if the last row is short. Up from the first row reaches the Back link. Down from the last row reaches the prompt. Follow the actual column count after a resize, including a single column on mobile.
+**Inside the folder grid**, focus the first folder on entry to either level. Left and Right move one folder across the row without wrapping. Up and Down move one visible row in the same column, choosing the nearest folder if the last row is short. Up from the first row reaches the Back link. Down from the last row reaches the prompt. Follow the actual column count after a resize, including a single column on mobile.
 
-Enter opens the focused folder and moves focus to the project title. Returning via ← Back, Escape or browser Back restores the folder highlight. Preserve the same focus behaviour for mouse and touch navigation without forcing a keyboard highlight on pointer users.
+Enter opens the focused folder and moves focus to the first project in a group or to the title on a detail page. Returning via ← Back, Escape or browser Back restores the folder highlight. Preserve the same focus behaviour for mouse and touch navigation without forcing a keyboard highlight on pointer users.
 
 When command suggestions, Help or the theme chooser are open, Up and Down move through their choices. In the input, preserve Left and Right for caret movement and keep native editing shortcuts. With suggestions closed, Up and Down can move out of the input. Reaching the input with an arrow key must not open suggestions automatically.
 
@@ -223,14 +215,15 @@ Remember confirmed selections in local storage. Use Sky Blue when there is no va
 
 - [ ] On Hobbies, cycle through all three pages with the centred buttons. Verify wraparound, keyboard focus, page announcements and the stacked layout on phones.
 - [ ] At short and tall desktop and phone sizes, check every route. Short pages have no spacer before the search bar or unnecessary scrollbar. When a page overflows, the search bar and hint stay visible as the content scrolls. Resizing back to a tall window restores the natural layout.
-- [ ] Open a long project, scroll to its final status line and back, then return to the grid. Back, dates and the search bar stay visible throughout the project. The grid restores its folder focus and scroll position.
+- [ ] Open a long project, scroll to its final description and back, then return to the grid. Back, dates and the search bar stay visible throughout the project. The grid restores its folder focus and scroll position.
 - [ ] A visitor can find the degree, year of study, current employer, dates, resume and contact links directly on the home page.
-- [ ] One click on Projects opens the grid. Each of the nine folders shows a title and summary. Check-In Champions and SeniCare display award labels before opening and full award names inside.
-- [ ] Each folder opens its own shareable page in one action. Its links match the [project reference](../specs/projects.md) across all 17 destinations.
-- [ ] Follow `~` → `~/projects` → `~/projects/feel`. Verify display-only paths, Back links, direct loads, refresh, Back/Forward, parent navigation and recovery from an unknown project path.
+- [ ] One click on Projects opens Awards (2), Hackathons (5), Personal (1) and School (1) in that order. Verify nine distinct projects across the folders, each with a title and summary. Check-In Champions and SeniCare display award labels before opening and full award names inside.
+- [ ] Each project opens its own shareable page in one action. Its links match the [project reference](../specs/projects.md) across all 17 destinations.
+- [ ] Verify the document, Open Graph and Twitter titles match the current page in the production HTML and after navigation.
+- [ ] Follow `~` → `~/projects` → `~/projects/hackathons` → `~/projects/hackathons/feel`. Verify display-only paths, Back links, direct loads, refresh, Back/Forward, parent navigation and recovery from an unknown project path.
 - [ ] The UofT and Rocket logos sit beside the correct names, retain their colours and remain legible on mobile.
 - [ ] Every listed command and its visible equivalent work. Keyboard-only visitors can open and dismiss both menus, recover from an unknown command and reach every link.
-- [ ] Use arrows, Enter and Escape to reach every folder in one, two and three columns, open a project, focus its GitHub link, return to the same folder and change the theme. Repeat with Tab and Shift+Tab to check for focus traps.
+- [ ] Use arrows, Enter and Escape to reach every folder in one, two, three and four columns, open a project, focus its GitHub link, return to the same folder and change the theme. Repeat with Tab and Shift+Tab to check for focus traps.
 - [ ] In all four themes, the focus highlight follows the exact target, stays in view and skips hidden content. Verify that Left and Right still edit the prompt and Escape restores focus after closing a menu.
 - [ ] The keyboard icon and “Fully navigable with keyboard” appear directly below the input on desktop and mobile. A screen reader announces the hint with the input.
 - [ ] Sky Blue appears on first visit. Preview, cancel, select and reload work for all four themes, including a test with storage unavailable.

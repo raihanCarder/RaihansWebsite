@@ -26,5 +26,4 @@ Keep the original download filename `Raihan_Carder_Resume.pdf`.
 
 ## Website references
 
-- The repository README lists [www.raihancarder.com](https://www.raihancarder.com) as the live site.
-- The existing Open Graph metadata points to [raihancarder.github.io](https://raihancarder.github.io/). The approved sharing URL for the redesign is [raihancarder.com](https://raihancarder.com/).
+Use [raihancarder.com](https://raihancarder.com/) and the current page path for `og:url`. Keep the [preview title](about.md#page-titles-and-social-previews) specific to that page.

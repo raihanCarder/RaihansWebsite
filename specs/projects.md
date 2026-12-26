@@ -18,25 +18,38 @@
 
 The entries follow the existing portfolio order. See the [skills index](skills.md) to find projects by technology.
 
+## Project folders
+
+Show these four folders at `~/projects` in the order below. Use the same names and order in the home page’s Projects row, separated by centred dots. Each project appears once. The original type and status are reference information only. Both hackathon winners appear exclusively in Awards.
+
+| Folder     | Terminal path           | Projects                                                                                                  |
+| ---------- | ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| Awards     | `~/projects/awards`     | [Check-In Champions](#check-in-champions), [SeniCare](#senicare)                                          |
+| Hackathons | `~/projects/hackathons` | [feel](#feel), [EcoHome Studio](#ecohome-studio), [Beacon](#beacon), [Argus](#argus), [Ez Form](#ez-form) |
+| Personal   | `~/projects/personal`   | [Music4You](#music4you)                                                                                   |
+| School     | `~/projects/school`     | [Smart Air](#smart-air)                                                                                   |
+
+Use the folder and project slug in each path. Redirect older links that omit the folder to the matching project. Back from a project opens its containing folder. Back from that folder opens the four groups.
+
 ## Project page scrolling
 
-On every project page, keep **← Back** and the dates above the project information. When the information is too tall, scroll it inside the terminal frame so the final status line is reachable. In both the directory and project details, the [search bar follows the frame](../docs/PRD.md#search-bar-and-scrolling) with no extra space. Limit the content height only when needed to keep the search bar and keyboard hint visible.
+On every project page, keep **← Back** and the dates above the project information. When the information is too tall, scroll it inside the terminal frame so the final description is reachable. In both the directory and project details, the [search bar follows the frame](../docs/PRD.md#search-bar-and-scrolling) with no extra space. Limit the content height only when needed to keep the search bar and keyboard hint visible.
 
 ## Folder previews
 
 These are draft summaries for the [Projects directory](../docs/PRD.md#projects-directory). Each folder opens the corresponding full entry below. The terminal shows the path with a leading `~`, while the browser uses the path after it. Show award labels only for the two winning projects.
 
-| Folder                                    | Short description                                                         | Award label                   | Terminal path                   |
-| ----------------------------------------- | ------------------------------------------------------------------------- | ----------------------------- | ------------------------------- |
-| [feel](#feel)                             | Map pain on a 3D body and share changes with your doctor.                 |                               | `~/projects/feel`               |
-| [Check-In Champions](#check-in-champions) | Discover hotels through collectible football cards and multiplayer duels. | Stay22 API winner             | `~/projects/check-in-champions` |
-| [EcoHome Studio](#ecohome-studio)         | Turn a design brief into a 3D home, floor plan and sustainability score.  |                               | `~/projects/ecohome-studio`     |
-| [Beacon](#beacon)                         | Find nearby food, shelter, health and legal services.                     |                               | `~/projects/beacon`             |
-| [Argus](#argus)                           | Match startups with early government contracting opportunities.           |                               | `~/projects/argus`              |
-| [SeniCare](#senicare)                     | Turn remote check-ins with seniors into summaries for clinicians.         | Best Use of Google Gemini API | `~/projects/senicare`           |
-| [Smart Air](#smart-air)                   | Help kids practise using an inhaler and track asthma symptoms.            |                               | `~/projects/smart-air`          |
-| [Music4You](#music4you)                   | Rate music and meet people who share your taste.                          |                               | `~/projects/music4you`          |
-| [Ez Form](#ez-form)                       | Fill out PDF forms by answering questions aloud.                          |                               | `~/projects/ez-form`            |
+| Folder                                    | Short description                                                         | Award label                   | Terminal path                          |
+| ----------------------------------------- | ------------------------------------------------------------------------- | ----------------------------- | -------------------------------------- |
+| [feel](#feel)                             | Map pain on a 3D body and share changes with your doctor.                 |                               | `~/projects/hackathons/feel`           |
+| [Check-In Champions](#check-in-champions) | Discover hotels through collectible football cards and multiplayer duels. | Stay22 API winner             | `~/projects/awards/check-in-champions` |
+| [EcoHome Studio](#ecohome-studio)         | Turn a design brief into a 3D home, floor plan and sustainability score.  |                               | `~/projects/hackathons/ecohome-studio` |
+| [Beacon](#beacon)                         | Find nearby food, shelter, health and legal services.                     |                               | `~/projects/hackathons/beacon`         |
+| [Argus](#argus)                           | Match startups with early government contracting opportunities.           |                               | `~/projects/hackathons/argus`          |
+| [SeniCare](#senicare)                     | Turn remote check-ins with seniors into summaries for clinicians.         | Best Use of Google Gemini API | `~/projects/awards/senicare`           |
+| [Smart Air](#smart-air)                   | Help kids practise using an inhaler and track asthma symptoms.            |                               | `~/projects/school/smart-air`          |
+| [Music4You](#music4you)                   | Rate music and meet people who share your taste.                          |                               | `~/projects/personal/music4you`        |
+| [Ez Form](#ez-form)                       | Fill out PDF forms by answering questions aloud.                          |                               | `~/projects/hackathons/ez-form`        |
 
 ## feel
 

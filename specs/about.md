@@ -27,9 +27,13 @@ Computer Science student at UofT specializing in software engineering, building 
 
 > Toronto-based computer science student designing polished software experiences across full-stack, AI, and mobile.
 
-**Page title and social previews**
+### Page titles and social previews
 
-> Raihan Carder | Portfolio
+Use `Page name | Raihan Carder` for the document title, `og:title` and `twitter:title`. The production HTML for each page must include all three titles before JavaScript runs. Keep them in sync after navigation, including browser Back and Forward.
+
+Use `Home | Raihan Carder` for `/` and `Contact | Raihan Carder` for `/contact`. For other pages, use the section, folder or project name as displayed, preserving capitalization. Examples include `Projects | Raihan Carder`, `Hackathons | Raihan Carder` and `feel | Raihan Carder`. An unknown project displays `Project not found | Raihan Carder`.
+
+Use the following description for the page and social previews.
 
 > Computer Science student at UofT specializing in Software Engineering. Full-stack, AI/ML, and mobile projects.
 

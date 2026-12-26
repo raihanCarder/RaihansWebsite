@@ -1,4 +1,4 @@
-import { projects } from "./projects";
+import { projectFolders, projects } from "./projects";
 import resume from "../specs/assets/resume/Raihan_Carder_Resume.pdf";
 
 export const resumeLink = { label: "Resume", href: resume, download: "Raihan_Carder_Resume.pdf" };
@@ -34,6 +34,24 @@ export function profilePage(path: string) {
     : undefined;
 }
 
+export const pageNames = new Map<string, string>([
+  ["/", "Home"],
+  ...Object.entries(profilePages),
+  ["/projects", "Projects"],
+  ["/contact", "Contact"],
+  ["/theme", "Theme"],
+  ["/help", "Help"],
+]);
+
+for (const { path, title } of [...projectFolders, ...projects]) {
+  pageNames.set(path, title);
+}
+
+export function pageTitle(path: string) {
+  const fallback = path.startsWith("/projects/") ? "Project not found" : "Home";
+  return `${pageNames.get(path) ?? fallback} | Raihan Carder`;
+}
+
 export const actions = [
   { path: "/home", label: "Home" },
   { path: "/about", label: "About Raihan" },
@@ -47,7 +65,7 @@ export const actions = [
   { path: "/back", label: "Back" },
   { path: "/theme", label: "Theme" },
   { path: "/help", label: "Help" },
-  ...projects.map(({ slug, title }) => ({ path: "/projects/" + slug, label: title })),
+  ...[...projectFolders, ...projects].map(({ path, title }) => ({ path, label: title })),
 ];
 
 export const themes = [
