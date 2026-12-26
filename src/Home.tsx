@@ -1,0 +1,235 @@
+import { useState } from "react";
+import {
+  BriefcaseBusiness,
+  ChevronRight,
+  CodeXml,
+  Folder,
+  GraduationCap,
+  Mountain,
+  type LucideIcon,
+} from "lucide-react";
+import { Link } from "react-router";
+import { BackLink } from "./Controls";
+import { HobbyGallery } from "./HobbyGallery";
+import { ContactIcon } from "./ContactIcon";
+import { contacts, skills, type ProfilePage } from "./content";
+import { projects } from "./projects";
+import portrait from "./portrait.txt?raw";
+import rocket from "../specs/assets/logos/rocket-logo.jpeg";
+import uoft from "../specs/assets/logos/uoft.ico";
+
+function Organization({ education, detail = false }: { education: boolean; detail?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const Fallback = education ? GraduationCap : BriefcaseBusiness;
+  const employer = (
+    <>
+      Rocket Innovation Studio <span className="parent-company">(Rocket Companies)</span>
+    </>
+  );
+  return (
+    <div className="org branch">
+      {failed ? (
+        <Fallback aria-hidden="true" />
+      ) : (
+        <img
+          src={education ? uoft : rocket}
+          alt=""
+          width="26"
+          height="26"
+          onError={() => setFailed(true)}
+        />
+      )}
+      <div>
+        {education ? (
+          "University of Toronto Scarborough"
+        ) : !detail ? (
+          employer
+        ) : (
+          <a href="https://www.rocketinnovationstudio.ca/" target="_blank" rel="noreferrer">
+            <span>
+              {employer}&nbsp;<span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        )}
+        <p>
+          {education ? (
+            <>
+              HBSc Computer Science <span className="nowrap">(Co-op)</span>
+              {!detail && <span className="nowrap"> · 3rd year</span>}
+            </>
+          ) : (
+            "Software Developer Intern"
+          )}
+        </p>
+      </div>
+      <span>{education ? "2024 – Present" : "Sep 2026 – Present"}</span>
+    </div>
+  );
+}
+
+function ResumeLink({ education = false }: { education?: boolean }) {
+  const id = education ? "education" : "experience";
+  const Icon = education ? GraduationCap : BriefcaseBusiness;
+  return (
+    <section className="section resume-summary">
+      <Link className="section-preview" id={id} to={"/" + id} aria-labelledby={id + "-title"}>
+        <h2 id={id + "-title"}>
+          <Icon className="section-icon" aria-hidden="true" />
+          {education ? "Education" : "Experience"}
+        </h2>
+        <Organization education={education} />
+      </Link>
+    </section>
+  );
+}
+
+function SectionContent({ title }: { title: ProfilePage }) {
+  switch (title) {
+    case "Education":
+      return (
+        <>
+          <p>3rd year · Software Engineering specialization</p>
+
+          <h2>Relevant coursework</h2>
+          <ul>
+            {[
+              "Software design",
+              "Software tools and systems",
+              "Data structures and algorithms",
+              "Programming on the Web",
+              "Human-Computer Interaction",
+              "Principles of Programming Languages",
+              "Introduction to Databases",
+            ].map((course) => (
+              <li key={course}>{course}</li>
+            ))}
+          </ul>
+        </>
+      );
+    case "Experience":
+      return <p>Building, shipping, and designing software @ Rocket 🚀</p>;
+    case "Skills":
+      return (
+        <dl>
+          {Object.entries(skills).map(([group, list]) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>{list}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case "Hobbies":
+      return <HobbyGallery />;
+  }
+}
+
+export function SectionPage({ title }: { title: ProfilePage }) {
+  return (
+    <>
+      <header className="topline">
+        <BackLink />
+      </header>
+      <article className="scroll-area section-page">
+        <h1 id="section-title" tabIndex={-1}>
+          {title}
+        </h1>
+        {(title === "Education" || title === "Experience") && (
+          <Organization education={title === "Education"} detail />
+        )}
+        <div className="extra">
+          <SectionContent title={title} />
+        </div>
+      </article>
+    </>
+  );
+}
+
+function SectionLink({ title, icon: Icon }: { title: ProfilePage; icon: LucideIcon }) {
+  const id = title.toLowerCase();
+  return (
+    <section className="section">
+      <Link className="section-preview" id={id} to={"/" + id}>
+        <h2>
+          <Icon className="section-icon" aria-hidden="true" />
+          {title}
+          <ChevronRight className="chevron" aria-hidden="true" />
+        </h2>
+      </Link>
+    </section>
+  );
+}
+
+export default function Home({ showBack }: { showBack: boolean }) {
+  return (
+    <>
+      <div className="profile">
+        {showBack && (
+          <header className="topline">
+            <BackLink />
+          </header>
+        )}
+        <div className="bio">
+          <h1 id="intro" tabIndex={-1}>
+            Raihan Carder
+          </h1>
+          <p className="about">
+            <span aria-hidden="true">❯ </span>/about
+          </p>
+          <p>
+            I study computer science at UofT and build <span className="nowrap">full-stack,</span>{" "}
+            AI and mobile apps in Toronto.
+          </p>
+          <div className="links" data-row="">
+            {contacts.map(({ label, href, download }) => (
+              <a
+                key={label}
+                id={label === "Email" ? "email" : undefined}
+                href={href}
+                download={download}
+                target={href.startsWith("https:") ? "_blank" : undefined}
+                rel="noreferrer"
+              >
+                <ContactIcon label={label} />
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="portrait" aria-hidden="true">
+          <svg viewBox="0 0 840 730" fill="currentColor">
+            {portrait
+              .trimEnd()
+              .split("\n")
+              .map((line, i) => (
+                <text key={i} x="0" y={12 + i * 13.45}>
+                  {line}
+                </text>
+              ))}
+          </svg>
+        </div>
+      </div>
+      <div className="sections">
+        <ResumeLink education />
+        <ResumeLink />
+        <section className="section">
+          <Link className="section-preview" id="projects" to="/projects">
+            <h2>
+              <Folder className="section-icon" aria-hidden="true" />
+              Projects <span className="count">({projects.length})</span>
+              <ChevronRight className="chevron" aria-hidden="true" />
+            </h2>
+            <div className="branch samples">
+              {projects
+                .slice(0, 3)
+                .map((p) => p.title)
+                .join("  ·  ")}
+            </div>
+          </Link>
+        </section>
+        <SectionLink title="Skills" icon={CodeXml} />
+        <SectionLink title="Hobbies" icon={Mountain} />
+      </div>
+    </>
+  );
+}

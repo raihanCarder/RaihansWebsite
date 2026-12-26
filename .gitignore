@@ -25,3 +25,10 @@ dist-ssr
 
 # Claude
 .claude
+
+# Local agent checklists, including older files at the root or in docs
+/tasks/
+/*.tasks.md
+/*-tasks.md
+/docs/*.tasks.md
+/docs/*-tasks.md

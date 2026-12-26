@@ -1,0 +1,237 @@
+# Raihan Carder’s terminal portfolio
+
+**Approved design** · [Content library](../specs/README.md) · [Asset inventory](../specs/assets.md)
+
+## Purpose
+
+Help visitors understand who Raihan is, what he has built and how to reach him. The page should feel familiar to someone who uses a coding terminal and be just as easy to explore for someone who has never typed a command.
+
+| Visitor                         | What success looks like                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Recruiter                       | Can identify Raihan’s degree, current year, employer and internship dates from the opening page, then download the resume or send an email. |
+| Developer or technical reviewer | Can find a project, understand the problem it solves, inspect its stack and follow a link to the source, demo or submission.                |
+| Someone getting to know Raihan  | Can read his introduction, find his interests outside software and explore his work at their own pace.                                      |
+
+## First impression
+
+Use the **stacked profile** concept. A thin terminal frame brings the name, introduction, ASCII portrait and contact links together. Below it, one column of compact sections reads like a resume. Visitors can scan the summaries before opening anything.
+
+The sketch shows the default desktop layout. Bracketed labels mark the positions of artwork or controls. Keep the home profile, sections and prompt visible together at typical window sizes. Place the search bar directly beneath Hobbies, with no spacer. On phones, the portrait sits beneath the links and the Theme and Help controls show icons only.
+
+```text
+╭─ ~ ────────────────────────────────────────────────────────╮
+│ Raihan Carder                             [ASCII portrait] │
+│ ❯ /about                                                   │
+│ I study computer science at UofT and build                 │
+│ full-stack, AI and mobile apps in Toronto.                 │
+│                                                            │
+│ Resume ↓   GitHub ↗   LinkedIn ↗   Devpost ↗   Email ↗     │
+╰────────────────────────────────────────────────────────────╯
+
+  Education
+  └─ [UofT] University of Toronto Scarborough
+            HBSc Computer Science (Co-op) · 3rd year   2024 – Present
+  ────────────────────────────────────────────────────────────
+  Experience
+  └─ [Rocket] Rocket Innovation Studio (Rocket Companies)   Sep 2026 – Present
+            Software Developer Intern
+  ────────────────────────────────────────────────────────────
+  Projects (9)                                               ›
+  └─ feel  ·  Check-In Champions  ·  EcoHome Studio
+  ────────────────────────────────────────────────────────────
+  Skills                                                     ›
+  ────────────────────────────────────────────────────────────
+  Hobbies                                                    ›
+
+  ❯ Jump to a section…                       [Theme]   [Help]
+  ⌨ Fully navigable with keyboard
+```
+
+## Terminal paths and navigation
+
+The terminal frame stays in place as visitors move between pages. Its top border shows the current location as a visual path. The path has no click or keyboard action and is skipped by Tab and arrow keys. The search bar (terminal prompt), Theme, Help and keyboard hint follow the content and stay visible on every route, including direct loads and unknown projects.
+
+| Terminal path                 | Browser URL path            | What opens                                                                                         |
+| ----------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `~`                           | `/`                         | The stacked home profile and section summaries                                                     |
+| `~/projects`                  | `/projects`                 | A visual directory of all nine projects                                                            |
+| `~/projects/feel`             | `/projects/feel`            | The full page for **feel**. Each project has its own [path](../specs/projects.md#folder-previews). |
+| `~/education`, `~/experience` | `/education`, `/experience` | Separate pages for education and work experience                                                   |
+| `~/skills`, `~/hobbies`       | `/skills`, `/hobbies`       | Separate pages for grouped skills and the hobbies gallery                                          |
+
+Every subpage has a visible `← Back` link. From a project it returns to the folder grid. From Education, Experience, Skills, Hobbies and the directory it returns home and focuses the corresponding link. Help and Theme return to their opener, with Home as the fallback for direct visits.
+
+Each page has a shareable URL and distinct document title. Opening a link, entering a command or pressing Enter on a folder leads to the same destination. Support direct loads, refresh and browser Back/Forward. On return to the directory, restore the previous scroll position and focus the folder just visited. For an unknown project, show “Project not found” with links to Projects and Home.
+
+## Home content and interactions
+
+| Section                              | Visible at first glance                                                                           | On interaction                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [About me](../specs/about.md)        | Name, introduction, location, portrait and icons on all five [contact links](../specs/contact.md) | Resume downloads the PDF. Profile links open their named destinations. Email opens a message addressed to Raihan.                    |
+| [Education](../specs/education.md)   | UofT logo, school, degree, 3rd year and 2024 – Present                                            | Show the same dates and year of study alongside the specialization, campus and coursework.                                           |
+| [Experience](../specs/experience.md) | Rocket logo, Rocket Innovation Studio (Rocket Companies), role and dates                          | Open the Experience page with the role description and a link to [Rocket Innovation Studio](https://www.rocketinnovationstudio.ca/). |
+| [Projects](../specs/projects.md)     | Total count and the first three titles in portfolio order                                         | Open `~/projects`. The entire row, including the sample titles, is one link to the directory.                                        |
+| [Skills](../specs/skills.md)         | Section heading and code icon                                                                     | Show the five categories in the skills spec without links. Preserve the resume order of both categories and items.                   |
+| [Hobbies](../specs/hobbies.md)       | Section heading and mountain icon                                                                 | Show a three-page ASCII gallery with personal captions.                                                                              |
+
+Each of the five home sections is a single full-row link with the same hover and keyboard focus styles. The focus ring surrounds the entire row, including the Education and Experience summaries. Projects, Skills and Hobbies each show a matching right chevron at the far edge of the clickable row. Skills and Hobbies show their content only on the destination page.
+
+### Hobbies gallery
+
+Directly below the Hobbies heading, show Gym and Bouldering together first, then Travel, then Reading and Music together. Use the active theme colour for the drawings. Keep each pair on the same page and stack the illustrations on narrow screens.
+
+Place a short, smaller first-person caption under each title. Show the three favourite books as a ranked list.
+
+Centre the previous and next buttons around the page count below the captions. Cycle in both directions without changing the URL or moving focus. Announce the new page number and hobby titles to screen readers and hide the ASCII characters.
+
+## Projects directory
+
+**Approved visual direction** — Selecting Projects replaces the home profile with a Finder-style grid of pixel-art folders inside the terminal. The sketch shows two of the nine folders with keyboard focus on **feel**.
+
+```text
+╭─ ~/projects ───────────────────────────────────────────────╮
+│ ← Back                                          9 projects │
+│                                                            │
+│       ╭─────╮                       ╭─────╮                │
+│       │     ╰──────╮                │     ╰──────╮         │
+│       │            │                │            │         │
+│       ╰────────────╯                ╰────────────╯         │
+│          ❯ feel                 Check-In Champions         │
+│   Map pain on a 3D body         Discover hotels through    │
+│   and share changes with        collectible football       │
+│   your doctor.                  cards and multiplayer      │
+│                                 duels.                     │
+│                                 ★ Stay22 API winner        │
+╰────────────────────────────────────────────────────────────╯
+
+  ❯ Jump to a section…                      [Theme]   [Help]
+  ⌨ Fully navigable with keyboard
+```
+
+- Draw each folder with crisp, stepped edges, a raised tab, a sheet of paper peeking out and a front flap in the active theme colour. Centre a dark pixel icon on the flap and reuse it on the project page.
+- Centre a bold title and a short description below each folder. Leave open space between folders. Only the keyboard-focused item gets the accent outline, tinted background and `❯` marker beside its title.
+- Lay out three columns on wide screens, two when space allows and one on narrow phones. Keep portfolio order and let text wrap. Use compact folders. If the grid overflows, scroll it inside the frame so Back, the prompt and the keyboard hint remain visible. Show all nine without pagination. Give both winners a gold pixel trophy and a [short award label](../specs/projects.md#folder-previews) visible without hover in every theme.
+- Make the folder, title, summary and award a single link. One click, tap or Enter opens the project page. Arrow keys move focus without opening a folder. Use the title as the accessible name and associate the summary and award as its description.
+
+| Left folder       | Middle folder                 | Right folder             |
+| ----------------- | ----------------------------- | ------------------------ |
+| feel · Heart      | Check-In Champions · Football | EcoHome Studio · House   |
+| Beacon · Map pin  | Argus · Radar                 | SeniCare · Medical cross |
+| Smart Air · Lungs | Music4You · Music note        | Ez Form · Document       |
+
+### Inside a project
+
+Keep the terminal frame, path, prompt and keyboard hint in place. Put “← Back” at the upper left and the project dates at the upper right. When the project information exceeds the available height, scroll the overview, links, screenshot, award, stack, description and metadata together inside the frame. Keep Back and the dates above this scrolling area and the search bar below it.
+
+On desktop, use the left two-fifths for the folder icon, title, category, summary and underlined project links. Give the [original screenshot](../specs/assets.md#project-previews) the wider right column and preserve its aspect ratio. On mobile, stack the screenshot below the summary and links. Only offer a demo where a URL exists.
+
+Below a dashed divider, show the complete award name beside a gold trophy when applicable, followed by a `❯ Tech stack` heading and the technologies. Include the remaining project description, type and status without repeating the summary.
+
+For example, `~/projects/check-in-champions` pairs the football folder and GitHub and Devpost links with the [match screenshot](../specs/assets/projects/check-in-champions.jpg). The short “Stay22 API winner” label from the directory becomes the [full award name](../specs/projects.md#check-in-champions) here.
+
+## Terminal controls
+
+The prompt is an optional shortcut to the same actions available on screen. Clicking, tapping or pressing Enter on the empty prompt opens a list of named actions. Typing filters the list.
+
+Directly below the input, show a small Lucide `Keyboard` icon followed by **Fully navigable with keyboard**. Keep the hint visible on desktop and mobile, including when the input has focus. Use the secondary text colour, hide the decorative icon from screen readers and associate the hint with the input using `aria-describedby`.
+
+| Command                                            | Equivalent visible control    | Result                                                                                                                                                    |
+| -------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/home`, `/about`                                  | Home in Help                  | Return to the introduction at `~`.                                                                                                                        |
+| `/education`, `/experience`, `/skills`, `/hobbies` | Corresponding heading         | Open the separate page and focus its title.                                                                                                               |
+| `/projects`                                        | Projects link                 | Open the folder grid at `~/projects`.                                                                                                                     |
+| `/projects/feel`                                   | The **feel** folder           | Open that project's page. Accept the same pattern for every [project path](../specs/projects.md#folder-previews).                                         |
+| `/back` (alias `/up`)                              | ← Back                        | Go to the parent directory. At home, stay at `~`.                                                                                                         |
+| `/resume`                                          | Resume link                   | Download `Raihan_Carder_Resume.pdf`.                                                                                                                      |
+| `/contact`                                         | Profile contact links         | Return home and focus Email. Keep the existing `/contact` URL working the same way.                                                                       |
+| `/theme`                                           | Palette icon labelled “Theme” | Open the colour chooser at `/theme`.                                                                                                                      |
+| `/help`                                            | Help button                   | Open `/help` with keyboard shortcuts and clickable commands. Scroll the Help content when needed, keeping Back, the prompt and the keyboard hint visible. |
+
+An unknown command keeps the visitor’s place and offers Help. Commands run locally from this fixed list. The portfolio has no shell access, AI chat service or command history requirement.
+
+### Arrow-key navigation
+
+Visitors can explore the entire portfolio using the arrow keys, Enter and Escape without typing a command. On the first Down press from the page background, focus the first visible action. Up from the background starts at the last visible control. Leave focus unset on initial load.
+
+| Keys                | Behaviour                                                                                                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ↓ / ↑               | Outside the grid, move to the next or previous visible control in reading order, including Back, section headings, project actions, the prompt, Theme and Help. Skip hidden content and stop at the ends.                                     |
+| → / ←               | Within a row of links or buttons, move right or left between controls.                                                                                                                                                                        |
+| Page Up / Page Down | Scroll through longer content while the search bar remains visible.                                                                                                                                                                           |
+| Enter               | Activate the focused link or button or confirm the highlighted choice. Space also activates buttons.                                                                                                                                          |
+| Escape              | Dismiss an open list or menu first and restore focus to its opener. Otherwise go up from project detail to its folder, or from the directory to the Projects link on home. From a profile page, return home and focus the corresponding link. |
+
+**Inside the folder grid**, focus the first folder on entry from home. Left and Right move one folder across the row without wrapping. Up and Down move one visible row in the same column, choosing the nearest folder if the last row is short. Up from the first row reaches the Back link. Down from the last row reaches the prompt. Follow the actual column count after a resize, including a single column on mobile.
+
+Enter opens the focused folder and moves focus to the project title. Returning via ← Back, Escape or browser Back restores the folder highlight. Preserve the same focus behaviour for mouse and touch navigation without forcing a keyboard highlight on pointer users.
+
+When command suggestions, Help or the theme chooser are open, Up and Down move through their choices. In the input, preserve Left and Right for caret movement and keep native editing shortcuts. With suggestions closed, Up and Down can move out of the input. Reaching the input with an arrow key must not open suggestions automatically.
+
+Keep Tab and Shift+Tab available in normal document order. Leave browser shortcuts and modified arrow keys alone. Scroll the focused item into view when needed and keep it clear of overlays.
+
+### Focus highlight
+
+Give the focused section or folder a subtle fill in the active theme colour and a leading `❯` marker. Outline the exact focused control with a 2 px accent ring, including individual links within a row. Use the same accent for the active suggestion or menu choice. Keep the marker or outline visible so focus is identifiable without colour.
+
+Only one navigation target should appear active at a time. Moving focus must not activate a link. Theme previews update the highlight immediately, and cancelling restores the previous accent. Keep the saved theme’s checkmark distinct from keyboard focus.
+
+## Visual design
+
+- Use **IBM Plex Mono** throughout, with a monospace fallback. Give the name the strongest weight, section titles the next level and supporting details a quieter colour.
+- Use charcoal `#111111`, primary text `#F5F5F5` and secondary text `#A3A3A3`. Separate sections with thin dashed rules. Use the accent for the profile border, prompt, portrait and focused controls.
+- Create the ASCII portrait from [Raihan’s profile photo](../specs/assets/personal/profile-photo.jpg). Crop to the face and shoulders, keeping the hair and sunglasses recognizable. Show only “Raihan Carder” as selectable heading text, without a trailing cursor, and hide decorative characters from screen readers.
+- Pair section headings with small Lucide outline icons. Place a **24–32 px organization logo beside each institution or company name**, aligned with the first text line. Preserve aspect ratio and brand colours in every theme.
+- Use the [existing Rocket logo](../specs/assets/logos/rocket-logo.jpeg). Use the [UofT icon](../specs/assets/logos/uoft.ico). The archived CREATE UofT mark belongs to a different organization. If a logo is unavailable, keep the name readable and use the section icon as a fallback.
+
+### Theme chooser
+
+| Accent   | Colour    | Role                     |
+| -------- | --------- | ------------------------ |
+| Sky Blue | `#77C7FF` | Default for first visits |
+| Lavender | `#B9A2FF` | Alternative              |
+| Mint     | `#64E7BD` | Alternative              |
+| Rose     | `#FF92BB` | Alternative              |
+
+Show each swatch with its colour name and mark the current choice with a check. Allow preview by pointer or keyboard focus. Click, tap or press Enter to select. Escape cancels the preview and restores the prior colour. Return focus to the control that opened the chooser.
+
+Remember confirmed selections in local storage. Use Sky Blue when there is no valid saved preference. If storage is unavailable, keep theme switching usable for the current visit.
+
+## Accessibility and responsive behaviour
+
+### Search bar and scrolling
+
+- Place the search bar immediately after the last item or terminal frame in normal document flow. Leave any unused window space below the keyboard hint. Keep the keyboard hint directly beneath the input. Open suggestions above the input.
+- Only when the search bar or hint would fall outside the viewport, limit the height of the content above them and let that content scroll. Show a vertical scrollbar when needed. Keep every line reachable without letting the search bar cover the content or requiring visitors to scroll the whole page.
+- Recalculate the available content height on resize and orientation change. Keep focused controls in view while navigating with Tab and arrow keys. Support wheel, touch and keyboard scrolling for long project descriptions.
+
+### Layout and accessibility
+
+- Target WCAG 2.2 AA. Use semantic headings, native buttons and links, visible focus, and expanded or collapsed states that screen readers announce. Treat adjacent logos as decorative when their names are already visible.
+- Make every action usable by mouse, touch and keyboard. Provide touch targets of at least 44 × 44 CSS pixels. Keep essential information visible without hover.
+- Keep the introduction immediately readable. Avoid a startup sequence or typing delay. Honour reduced motion for scrolling, transitions and animations.
+- On narrow screens, allow the name and links to wrap, move dates below the organization name and scale the portrait down before it competes with the text. At 320 CSS pixels, keep the page free of horizontal scrolling.
+- Reserve space for artwork and keep navigation usable while fonts or images load. A failed image must never hide text or links.
+
+## Delivery and acceptance
+
+1. **Documentation review — current checkpoint.** Review this PRD and the [content library](../specs/README.md). Keep the existing site, assets, dependencies and OpenSpec files intact until approval.
+2. **Reset after approval.** Archive the assets under `specs/assets/`, update links and remove OpenSpec and the old frontend. Retain a blank React, TypeScript and Vite app with ESLint, deployment configuration, Vercel Analytics and Speed Insights.
+3. **Build the portfolio.** Implement the shared terminal frame, profile, logos and themes. Add section navigation, the project directory and detail pages, contact actions and optional command controls.
+4. **Verify before release.** Recheck the dated content, official UofT mark and preferred sharing URL. Run lint and the production build, then complete the checks below.
+
+### Release checks
+
+- [ ] On Hobbies, cycle through all three pages with the centred buttons. Verify wraparound, keyboard focus, page announcements and the stacked layout on phones.
+- [ ] At short and tall desktop and phone sizes, check every route. Short pages have no spacer before the search bar or unnecessary scrollbar. When a page overflows, the search bar and hint stay visible as the content scrolls. Resizing back to a tall window restores the natural layout.
+- [ ] Open a long project, scroll to its final status line and back, then return to the grid. Back, dates and the search bar stay visible throughout the project. The grid restores its folder focus and scroll position.
+- [ ] A visitor can find the degree, year of study, current employer, dates, resume and contact links directly on the home page.
+- [ ] One click on Projects opens the grid. Each of the nine folders shows a title and summary. Check-In Champions and SeniCare display award labels before opening and full award names inside.
+- [ ] Each folder opens its own shareable page in one action. Its links match the [project reference](../specs/projects.md) across all 17 destinations.
+- [ ] Follow `~` → `~/projects` → `~/projects/feel`. Verify display-only paths, Back links, direct loads, refresh, Back/Forward, parent navigation and recovery from an unknown project path.
+- [ ] The UofT and Rocket logos sit beside the correct names, retain their colours and remain legible on mobile.
+- [ ] Every listed command and its visible equivalent work. Keyboard-only visitors can open and dismiss both menus, recover from an unknown command and reach every link.
+- [ ] Use arrows, Enter and Escape to reach every folder in one, two and three columns, open a project, focus its GitHub link, return to the same folder and change the theme. Repeat with Tab and Shift+Tab to check for focus traps.
+- [ ] In all four themes, the focus highlight follows the exact target, stays in view and skips hidden content. Verify that Left and Right still edit the prompt and Escape restores focus after closing a menu.
+- [ ] The keyboard icon and “Fully navigable with keyboard” appear directly below the input on desktop and mobile. A screen reader announces the hint with the input.
+- [ ] Sky Blue appears on first visit. Preview, cancel, select and reload work for all four themes, including a test with storage unavailable.
+- [ ] Check mobile and desktop layouts, 200% zoom, reduced motion, screen-reader output, focus visibility and contrast across themes. Confirm that the portrait and logos do not cause overflow or duplicate announcements.
