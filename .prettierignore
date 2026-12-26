@@ -1,0 +1,12 @@
+dist/
+dist-ssr/
+coverage/
+package-lock.json
+.github/modernize/
+.claude/
+.agents/
+/tasks/
+/docs/*.tasks.md
+/docs/*-tasks.md
+specs/assets/
+src/portrait.txt
