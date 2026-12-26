@@ -1,5 +1,5 @@
 import { projectFolders, projects } from "./projects";
-import resume from "../specs/assets/resume/Raihan_Carder_Resume.pdf";
+import resume from "../../specs/assets/resume/Raihan_Carder_Resume.pdf";
 
 export const resumeLink = { label: "Resume", href: resume, download: "Raihan_Carder_Resume.pdf" };
 

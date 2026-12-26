@@ -1,10 +1,10 @@
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import travel from "./hobbies/travel.txt?raw";
-import gym from "./hobbies/gym.txt?raw";
-import bouldering from "./hobbies/bouldering.txt?raw";
-import reading from "./hobbies/reading.txt?raw";
-import music from "./hobbies/music.txt?raw";
+import travel from "../assets/hobbies/travel.txt?raw";
+import gym from "../assets/hobbies/gym.txt?raw";
+import bouldering from "../assets/hobbies/bouldering.txt?raw";
+import reading from "../assets/hobbies/reading.txt?raw";
+import music from "../assets/hobbies/music.txt?raw";
 
 type Hobby = {
   label: string;

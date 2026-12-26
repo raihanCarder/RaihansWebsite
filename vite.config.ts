@@ -16,7 +16,7 @@ export default defineConfig({
         const { module } = await runnerImport<{
           pageNames: Map<string, string>;
           pageTitle: (path: string) => string;
-        }>("./src/content.ts");
+        }>("./src/data/content.ts");
         const homeTitle = module.pageTitle("/");
         if (html.split(homeTitle).length !== 4) {
           throw new Error("Check the document, Open Graph and Twitter titles in index.html");

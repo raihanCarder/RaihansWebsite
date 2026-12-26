@@ -2,12 +2,12 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useLayoutEffect, useRef } from "react";
 import { Navigate, useLocation, useNavigate, useNavigationType } from "react-router";
-import { pageTitle, resumeLink, profilePage } from "./content";
-import { projectFolders, projects } from "./projects";
-import { Directory, Detail } from "./ProjectPages";
-import { Help, Prompt, Theme, BackLink } from "./Controls";
+import { pageTitle, resumeLink, profilePage } from "../data/content";
+import { projectFolders, projects } from "../data/projects";
+import { Directory, Detail } from "../pages/ProjectPages";
+import { Help, Prompt, Theme, BackLink } from "../components/Controls";
 import { focusControl, useKeyboard } from "./navigation";
-import Home, { SectionPage } from "./Home";
+import Home, { SectionPage } from "../pages/Home";
 
 type PageState = {
   focus?: string;

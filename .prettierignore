@@ -9,4 +9,4 @@ package-lock.json
 /docs/*.tasks.md
 /docs/*-tasks.md
 specs/assets/
-src/portrait.txt
+src/assets/portrait.txt

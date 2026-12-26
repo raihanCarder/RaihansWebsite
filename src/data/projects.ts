@@ -1,12 +1,12 @@
-import feelImage from "../specs/assets/projects/feel.jpg";
-import checkinchampionsImage from "../specs/assets/projects/check-in-champions.jpg";
-import ecohomestudioImage from "../specs/assets/projects/echohome.jpg";
-import beaconImage from "../specs/assets/projects/beacon.png";
-import argusImage from "../specs/assets/projects/argus_dashboard.jpg";
-import senicareImage from "../specs/assets/projects/Senicare.png";
-import smartairImage from "../specs/assets/projects/smartAirPhoto.jpg";
-import music4youImage from "../specs/assets/projects/music4you.png";
-import ezformImage from "../specs/assets/projects/ezFormPhoto.jpeg";
+import feelImage from "../../specs/assets/projects/feel.jpg";
+import checkinchampionsImage from "../../specs/assets/projects/check-in-champions.jpg";
+import ecohomestudioImage from "../../specs/assets/projects/echohome.jpg";
+import beaconImage from "../../specs/assets/projects/beacon.png";
+import argusImage from "../../specs/assets/projects/argus_dashboard.jpg";
+import senicareImage from "../../specs/assets/projects/Senicare.png";
+import smartairImage from "../../specs/assets/projects/smartAirPhoto.jpg";
+import music4youImage from "../../specs/assets/projects/music4you.png";
+import ezformImage from "../../specs/assets/projects/ezFormPhoto.jpeg";
 
 export const projects = [
   {

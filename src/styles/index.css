@@ -85,7 +85,7 @@ h3 {
 [tabindex="-1"]:focus {
   outline: none;
 }
-[data-keyboard] :is(button, a, input):focus {
+[data-keyboard] :is(button, a):focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   color: var(--accent);
@@ -644,6 +644,9 @@ footer {
   gap: 2.2rem;
   padding: 0.1em 0.4em;
 }
+.command-bar:has(#prompt:focus) {
+  background: #282b30;
+}
 .command {
   display: flex;
   align-items: center;
@@ -661,10 +664,29 @@ input {
   min-width: 0;
   width: 100%;
   height: 44px;
-  caret-color: var(--accent);
 }
 input::placeholder {
   color: #bbb;
+}
+@media (forced-colors: none) {
+  #prompt:focus {
+    outline: none;
+    caret-shape: block;
+    caret-animation: manual;
+  }
+  /* Keep the first letter readable under the solid terminal cursor. */
+  @supports (background-clip: text, border-box) {
+    #prompt:focus:placeholder-shown {
+      caret-color: transparent;
+    }
+    #prompt:focus::placeholder {
+      background:
+        linear-gradient(to right, var(--bg) 1ch, var(--muted) 1ch),
+        linear-gradient(var(--text) 0 0) left center / 1ch 1.3em no-repeat;
+      background-clip: text, border-box;
+      color: transparent;
+    }
+  }
 }
 .command-bar button {
   display: inline-flex;

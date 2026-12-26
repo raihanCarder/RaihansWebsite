@@ -10,11 +10,11 @@
 
 ## ASCII gallery
 
-The [gallery](../src/HobbyGallery.tsx) starts directly below the Hobbies heading.
+The [gallery](../src/components/HobbyGallery.tsx) starts directly below the Hobbies heading.
 
-1. [Gym](../src/hobbies/gym.txt) pairs a dumbbell with a climber on the [Bouldering](../src/hobbies/bouldering.txt) wall.
-2. [Travel](../src/hobbies/travel.txt) shows a plane flying between clouds.
-3. [Reading](../src/hobbies/reading.txt) shows an open book with a bookmark. [Music](../src/hobbies/music.txt) shows headphones around a waveform.
+1. [Gym](../src/assets/hobbies/gym.txt) pairs a dumbbell with a climber on the [Bouldering](../src/assets/hobbies/bouldering.txt) wall.
+2. [Travel](../src/assets/hobbies/travel.txt) shows a plane flying between clouds.
+3. [Reading](../src/assets/hobbies/reading.txt) shows an open book with a bookmark. [Music](../src/assets/hobbies/music.txt) shows headphones around a waveform.
 
 ### Captions
 

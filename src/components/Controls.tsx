@@ -1,7 +1,7 @@
 import { ArrowLeft, Check, CircleHelp, Keyboard, Palette } from "lucide-react";
 import { useLayoutEffect, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
-import { actions, themes } from "./content";
+import { actions, themes } from "../data/content";
 
 type Run = { run: (path: string, opener: string) => void };
 

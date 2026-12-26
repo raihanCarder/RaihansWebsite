@@ -163,7 +163,9 @@ Keep Tab and Shift+Tab available in normal document order. Leave browser shortcu
 
 ### Focus highlight
 
-Give the focused section or folder a subtle fill in the active theme colour and a leading `❯` marker. Outline the exact focused control with a 2 px accent ring, including individual links within a row. Use the same accent for the active suggestion or menu choice. Keep the marker or outline visible so focus is identifiable without colour.
+Give the focused section or folder a subtle fill in the active theme colour and a leading `❯` marker. Outline links and buttons with a 2 px accent ring, including individual links within a row. Use the same accent for the active suggestion or menu choice. Keep the marker or outline visible so focus is identifiable without colour.
+
+When the prompt has focus by mouse, touch or keyboard, give the command bar a subtle charcoal background and leave the input free of an accent ring. Show the first letter of the empty prompt’s placeholder in a light block cursor. While typing, use the browser’s editing caret with a block shape where supported. Clear the background when focus leaves the input.
 
 Only one navigation target should appear active at a time. Moving focus must not activate a link. Theme previews update the highlight immediately, and cancelling restores the previous accent. Keep the saved theme’s checkmark distinct from keyboard focus.
 

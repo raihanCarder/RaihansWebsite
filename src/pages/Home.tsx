@@ -9,14 +9,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router";
-import { BackLink } from "./Controls";
-import { HobbyGallery } from "./HobbyGallery";
-import { ContactIcon } from "./ContactIcon";
-import { contacts, skills, type ProfilePage } from "./content";
-import { projectFolders, projects } from "./projects";
-import portrait from "./portrait.txt?raw";
-import rocket from "../specs/assets/logos/rocket-logo.jpeg";
-import uoft from "../specs/assets/logos/uoft.ico";
+import { BackLink } from "../components/Controls";
+import { HobbyGallery } from "../components/HobbyGallery";
+import { ContactIcon } from "../components/ContactIcon";
+import { contacts, skills, type ProfilePage } from "../data/content";
+import { projectFolders, projects } from "../data/projects";
+import portrait from "../assets/portrait.txt?raw";
+import rocket from "../../specs/assets/logos/rocket-logo.jpeg";
+import uoft from "../../specs/assets/logos/uoft.ico";
 
 function Organization({ education, detail = false }: { education: boolean; detail?: boolean }) {
   const [failed, setFailed] = useState(false);

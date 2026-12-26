@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { BackLink } from "./Controls";
-import { ContactIcon } from "./ContactIcon";
-import { FolderArt, Trophy } from "./PixelArt";
-import { projectFolders, type Project, type ProjectFolder } from "./projects";
+import { BackLink } from "../components/Controls";
+import { ContactIcon } from "../components/ContactIcon";
+import { FolderArt, Trophy } from "../components/PixelArt";
+import { projectFolders, type Project, type ProjectFolder } from "../data/projects";
 
 export function Directory({
   folder,
