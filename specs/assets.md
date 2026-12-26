@@ -36,6 +36,8 @@ The [project descriptions](projects.md) link to the same images. The current ima
 
 ## Artwork and site identity
 
+The [browser tab icon](../public/favicon.svg) shows a white dot and sky blue `rc` on a rounded charcoal square. It uses a 16 × 16 pixel grid.
+
 | File                                                              | Size        | Current use or description                                                                                      |
 | ----------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | [toronto-skyline.jpg](assets/artwork/toronto-skyline.jpg)         | 1280 × 853  | About cover. Toronto skyline with the CN Tower at night                                                         |
@@ -44,4 +46,4 @@ The [project descriptions](projects.md) link to the same images. The current ima
 | [projects-banner.webp](assets/artwork/projects-banner.webp)       | 1920 × 886  | Projects cover. Three friends beside the UofT sign at the University of Toronto                                 |
 | [londonbackground.jpeg](assets/artwork/londonbackground.jpeg)     | 2400 × 1800 | Contact cover. Tower Bridge in London at night                                                                  |
 | [raihan-carder-ascii.png](assets/artwork/raihan-carder-ascii.png) | 1577 × 205  | ASCII lettering of the name “Raihan Carder” for the contact signature. The portrait is a separate future asset. |
-| [favicon.png](assets/artwork/favicon.png)                         | 512 × 512   | Existing browser tab icon                                                                                       |
+| [favicon.png](assets/artwork/favicon.png)                         | 512 × 512   | Archived RC monogram from the previous site                                                                     |
