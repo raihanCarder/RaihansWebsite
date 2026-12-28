@@ -47,6 +47,13 @@ for (const { path, title } of [...projectFolders, ...projects]) {
   pageNames.set(path, title);
 }
 
+export const siteOrigin = "https://www.raihancarder.com";
+
+export function canonicalUrl(path: string) {
+  // Contact shows the home profile with focus on the email link.
+  return siteOrigin + (path === "/contact" ? "/" : path);
+}
+
 export function pageTitle(path: string) {
   const fallback = path.startsWith("/projects/") ? "Project not found" : "Home";
   return `${pageNames.get(path) ?? fallback} | Raihan Carder`;

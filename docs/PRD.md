@@ -221,7 +221,7 @@ Remember confirmed selections in local storage. Use Sky Blue when there is no va
 - [ ] A visitor can find the degree, year of study, current employer, dates, resume and contact links directly on the home page.
 - [ ] One click on Projects opens Awards (2), Hackathons (5), Personal (1) and School (1) in that order. Verify nine distinct projects across the folders, each with a title and summary. Check-In Champions and SeniCare display award labels before opening and full award names inside.
 - [ ] Each project opens its own shareable page in one action. Its links match the [project reference](../specs/projects.md) across all 17 destinations.
-- [ ] Verify the document, Open Graph and Twitter titles match the current page in the production HTML and after navigation.
+- [ ] Verify the document, Open Graph and Twitter titles and [page URLs](../specs/contact.md#website-references) in the production HTML and after navigation. Check that `/robots.txt` links to the [sitemap](../specs/about.md#page-titles-and-social-previews) and that both files load directly.
 - [ ] Follow `~` → `~/projects` → `~/projects/hackathons` → `~/projects/hackathons/feel`. Verify display-only paths, Back links, direct loads, refresh, Back/Forward, parent navigation and recovery from an unknown project path.
 - [ ] The UofT and Rocket logos sit beside the correct names, retain their colours and remain legible on mobile.
 - [ ] Every listed command and its visible equivalent work. Keyboard-only visitors can open and dismiss both menus, recover from an unknown command and reach every link.

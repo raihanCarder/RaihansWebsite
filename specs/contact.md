@@ -26,4 +26,4 @@ Keep the original download filename `Raihan_Carder_Resume.pdf`.
 
 ## Website references
 
-Use [raihancarder.com](https://raihancarder.com/) and the current page path for `og:url`. Keep the [preview title](about.md#page-titles-and-social-previews) specific to that page.
+Use [www.raihancarder.com](https://www.raihancarder.com/) and the current page path for `og:url` and the canonical link. The canonical link for `/contact` points to `/` because both pages show the home profile. Keep the [preview title](about.md#page-titles-and-social-previews) specific to that page.

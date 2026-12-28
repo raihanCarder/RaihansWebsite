@@ -34,6 +34,8 @@ The [project descriptions](projects.md) link to the same images. Each preview ha
 | [music4you.png](assets/projects/music4you.png)                   | 1024 × 559 | [Music4You](projects.md#music4you)                   |
 | [ezFormPhoto.jpeg](assets/projects/ezFormPhoto.jpeg)             | 1200 × 685 | [Ez Form](projects.md#ez-form)                       |
 
+The site serves a [compressed WebP copy](../src/assets/music4you.webp) of the [Music4You screenshot](assets/projects/music4you.png) at its original 1024 × 559 resolution.
+
 ## Artwork and site identity
 
 The [browser tab icon](../public/favicon.svg) shows a white dot and sky blue `rc` on a rounded charcoal square. It uses a 16 × 16 pixel grid.

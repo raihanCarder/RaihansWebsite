@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useLayoutEffect, useRef } from "react";
 import { Navigate, useLocation, useNavigate, useNavigationType } from "react-router";
-import { pageTitle, resumeLink, profilePage } from "../data/content";
+import { canonicalUrl, pageTitle, resumeLink, profilePage, siteOrigin } from "../data/content";
 import { projectFolders, projects } from "../data/projects";
 import { Directory, Detail } from "../pages/ProjectPages";
 import { Help, Prompt, Theme, BackLink } from "../components/Controls";
@@ -56,9 +56,8 @@ export default function App() {
     document.title = title;
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
-    document
-      .querySelector('meta[property="og:url"]')
-      ?.setAttribute("content", "https://raihancarder.com" + path);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", siteOrigin + path);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl(path));
   }, [path]);
 
   useLayoutEffect(() => {

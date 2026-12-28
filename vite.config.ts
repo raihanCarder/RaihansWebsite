@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: "page-titles",
+      name: "page-metadata",
       apply: "build",
       enforce: "post",
       async generateBundle(_, bundle) {
@@ -14,6 +14,8 @@ export default defineConfig({
         if (index?.type !== "asset") throw new Error("Missing index.html");
         const html = index.source.toString();
         const { module } = await runnerImport<{
+          siteOrigin: string;
+          canonicalUrl: (path: string) => string;
           pageNames: Map<string, string>;
           pageTitle: (path: string) => string;
         }>("./src/data/content.ts");
@@ -21,7 +23,14 @@ export default defineConfig({
         if (html.split(homeTitle).length !== 4) {
           throw new Error("Check the document, Open Graph and Twitter titles in index.html");
         }
-        for (const path of module.pageNames.keys()) {
+        const { siteOrigin, canonicalUrl } = module;
+        const homeUrl = canonicalUrl("/");
+        if (html.split(homeUrl).length !== 3) {
+          throw new Error("Check the canonical and Open Graph URLs in index.html");
+        }
+
+        const paths = [...module.pageNames.keys()];
+        for (const path of paths) {
           if (path === "/") continue;
           const title = module
             .pageTitle(path)
@@ -33,9 +42,28 @@ export default defineConfig({
             fileName: path.slice(1) + ".html",
             source: html
               .replaceAll(homeTitle, () => title)
-              .replace("https://raihancarder.com/", "https://raihancarder.com" + path),
+              .replace(`href="${homeUrl}"`, `href="${canonicalUrl(path)}"`)
+              .replace(`content="${homeUrl}"`, `content="${siteOrigin}${path}"`),
           });
         }
+
+        const entries = paths
+          .filter((path) => !["/contact", "/help", "/theme"].includes(path))
+          .map((path) => `  <url><loc>${canonicalUrl(path)}</loc></url>`);
+        this.emitFile({
+          type: "asset",
+          fileName: "sitemap.xml",
+          source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join("\n")}
+</urlset>
+`,
+        });
+        this.emitFile({
+          type: "asset",
+          fileName: "robots.txt",
+          source: `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`,
+        });
       },
     },
   ],

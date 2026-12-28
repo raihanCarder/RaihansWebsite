@@ -37,6 +37,8 @@ Use the following description for the page and social previews.
 
 > Computer Science student at UofT specializing in Software Engineering. Full-stack, AI/ML, and mobile projects.
 
+Use the [preferred host](contact.md#website-references) for canonical links and social previews in the production HTML and after navigation. The build publishes `/robots.txt` with a link to `/sitemap.xml`. Include Home, the four profile sections, Projects, each folder and each project in the sitemap. Leave out the duplicate contact view and the Help and Theme controls.
+
 ## Personal details
 
 See [hobbies](hobbies.md) for the original personal introduction and [contact](contact.md) for the resume and public profiles. The [portrait](assets/personal/profile-photo.jpg) is the reference for the new ASCII portrait. The current [cover](assets/artwork/toronto-skyline.jpg) shows the Toronto skyline with the CN Tower at night.
