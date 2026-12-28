@@ -6,7 +6,7 @@ Start with the [product requirements document](../docs/PRD.md) for the proposed 
 | --------------------------- | ---------------------------------------------------------------------------- |
 | [About](about.md)           | Introduction, location, focus areas and short bios                           |
 | [Education](education.md)   | Degree, specialization, current year, attendance dates and seven courses     |
-| [Experience](experience.md) | Rocket Innovation Studio role, dates and original description                |
+| [Experience](experience.md) | Rocket Innovation Studio role, dates, team, work and tech stack              |
 | [Projects](projects.md)     | Nine builds, two awards, screenshots, repositories, Devpost entries and demo |
 | [Skills](skills.md)         | Skills in resume order and a separate index of project examples              |
 | [Hobbies](hobbies.md)       | Personal interests and original first-person copy                            |

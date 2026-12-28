@@ -274,12 +274,6 @@ a.section-preview > h2:only-child {
   height: 1.7rem;
   stroke-width: 1.55;
 }
-.chevron {
-  width: 1.36rem;
-  height: 1.36rem;
-  position: absolute;
-  right: 0.42rem;
-}
 .count {
   color: var(--muted);
   font-size: 0.8em;
@@ -332,11 +326,19 @@ a.section-preview > h2:only-child {
   white-space: pre;
 }
 .hobby-art figcaption {
+  display: grid;
   max-width: 62ch;
   margin: 0.6rem auto 0;
   font-size: 0.9rem;
   line-height: 1.5;
   text-wrap: pretty;
+}
+/* Share one cell so the tallest mobile caption sets the height on every page. */
+.hobby-art figcaption > div {
+  grid-area: 1 / 1;
+}
+.hobby-art figcaption > [aria-hidden="true"] {
+  visibility: hidden;
 }
 .hobby-art strong {
   display: block;
@@ -382,11 +384,9 @@ a.section-preview > h2:only-child {
   white-space: nowrap;
 }
 @container (max-width: 560px) {
-  .hobby-art {
-    grid-auto-flow: row;
-  }
-  .hobby-art figure:not(:only-child) svg {
-    height: min(75cqi, 24dvh);
+  .hobby-art svg {
+    /* Leave room for the longest caption and controls on short phones. */
+    height: min(75cqi, clamp(4rem, 100dvh - 32rem, 24dvh));
   }
 }
 .section-page .org {
@@ -428,6 +428,15 @@ a.section-preview > h2:only-child {
   padding-bottom: 0.5rem;
   color: #d1d1d1;
   line-height: 1.6;
+}
+.extra > p {
+  max-width: 75ch;
+}
+.extra:has(.stack) {
+  line-height: 1.5;
+}
+.extra > p + p {
+  margin-top: 1em;
 }
 .extra h2 {
   font-size: 1.05rem;
@@ -865,7 +874,22 @@ kbd {
   main,
   main.wide {
     width: calc(100% - 2rem);
+  }
+  main {
     --top: max(1em, 26px);
+    height: 100dvh;
+    padding-bottom: max(clamp(8px, 2dvh, 24px), env(safe-area-inset-bottom));
+  }
+  .framed,
+  .scroll-area {
+    flex: 1;
+  }
+  /* Share spare height across the links. Let the terminal grow and scroll if needed. */
+  .home-scroll .terminal {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
   .terminal-path {
     font-size: 1rem;
@@ -878,14 +902,18 @@ kbd {
   }
   .profile {
     display: block;
-    padding: 0 0.8rem;
+    padding-inline: clamp(0.65rem, 4vw, 1.25rem);
   }
   .bio {
-    padding: 1.35rem 0 0;
-    font-size: 0.97rem;
+    padding: clamp(1rem, 2.75dvh, 1.8rem) 0 0;
+    font-size: clamp(0.94rem, 4vw, 1.1rem);
+    line-height: 1.5;
   }
   .bio h1 {
-    font-size: clamp(1.8rem, 8vw, 2.6rem);
+    font-size: clamp(1.8rem, 8.5vw, 2.6rem);
+  }
+  .about {
+    margin: 0.5em 0 0.2em;
   }
   .bio .links a {
     gap: 0.28em;
@@ -893,35 +921,41 @@ kbd {
   .bio .links {
     gap: 0 0.32em;
     justify-content: space-between;
-    font-size: clamp(0.8rem, 3.3vw, 0.9333rem);
-    margin-top: 0.25em;
+    font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+    margin-top: clamp(0.25em, 1.5dvh, 1em);
   }
   .portrait {
-    width: clamp(90px, calc(52dvh - 302px), 175px);
-    margin: 0 auto;
+    width: min(55%, clamp(54px, 45dvh - 210px, 220px));
+    margin: clamp(4px, 1.25dvh, 14px) auto 0;
   }
   .sections {
-    --indent: 2.75rem;
+    --indent: min(3rem, 60px);
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.25rem;
+  }
+  .section {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
   }
   .section-preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding-right: 0;
   }
   .section-icon {
-    left: 0.65rem;
-    width: 1.55rem;
-    height: 1.55rem;
+    left: calc(var(--indent) / 4);
+    width: calc(var(--indent) / 2);
+    height: auto;
   }
   .section h2 {
-    font-size: 1.17rem;
-  }
-  .branch {
-    font-size: 0.93rem;
-    padding-right: 0.25em;
+    font-size: clamp(1.15rem, min(4.9vw, 2.45dvh), 1.35rem);
   }
   .org {
     grid-template-columns: auto 1fr;
-    gap: 0 0.4rem;
-    margin-left: -0.1em;
   }
   .org > span {
     grid-column: 2;
@@ -935,15 +969,123 @@ kbd {
   }
   .section-page .org {
     font-size: 1rem;
+    line-height: 1.45;
+    gap: 0.35rem 0.6rem;
+    padding-bottom: var(--org-spacing);
   }
+  .section-page .org a {
+    margin-block: 0;
+    text-wrap: balance;
+  }
+  .section-page .parent-company {
+    display: inline;
+  }
+  .section-page .org p {
+    margin-top: 0.35rem;
+  }
+  .resume-summary .org {
+    margin: 0.2rem 0 0;
+    padding: 0 0 0.25rem;
+    gap: 0.12rem 0.55rem;
+    font-size: clamp(0.87rem, 3.6vw, 1rem);
+    line-height: 1.4;
+  }
+  .resume-summary .org > :is(img, svg) {
+    grid-row: span 2;
+  }
+  .resume-summary .org p,
+  .resume-summary .parent-company,
   .samples {
-    margin-left: -2.15rem;
-    gap: 0.45rem;
-    white-space: normal;
+    display: none;
+  }
+  /* Share spare height across lists while keeping short entries together. */
+  .section-page,
+  .section-page .extra,
+  .extra :is(dl, ul, .hobby-gallery),
+  .theme-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .section-page {
+    --org-spacing: clamp(1rem, 3dvh, 2rem);
+    justify-content: safe center;
+  }
+  .section-page:has(.stack) {
+    --org-spacing: 1rem;
+  }
+  .section-page .org + .extra {
+    padding-top: var(--org-spacing);
   }
   .extra {
-    padding-right: 0.35rem;
-    font-size: 0.92rem;
+    font-size: clamp(0.94rem, 3.9vw, 1.08rem);
+    text-wrap: pretty;
+  }
+  .extra:has(ul, dl, .hobby-gallery),
+  .extra :is(ul, dl, .hobby-gallery) {
+    flex: 1 0 auto;
+  }
+  .extra :is(ul, dl) {
+    gap: 0.45rem;
+    justify-content: space-between;
+  }
+  .extra ul {
+    margin-block: 0.5rem 0;
+  }
+  .extra dl > div {
+    margin: 0;
+    gap: 0.2rem;
+  }
+  .hobby-gallery {
+    justify-content: space-around;
+  }
+  .theme-page {
+    min-height: 100%;
+    margin-block: 0;
+  }
+  .theme-page button {
+    flex: 1 0 auto;
+    font-size: 1.08rem;
+    padding-inline: 0.3rem;
+  }
+  .theme-page button span {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .help-page {
+    line-height: 1.5;
+  }
+  .help-page dd {
+    margin-top: 0.2em;
+  }
+  .help-page button {
+    padding: 0.75em 0;
+  }
+  .help-page button span {
+    max-width: 100%;
+  }
+  .grid {
+    grid-auto-rows: auto;
+    align-items: center;
+  }
+  .folder-card p,
+  .prize {
+    line-height: 1.45;
+  }
+  .folder-card:has(.prize) .folder-art {
+    width: clamp(64px, 11dvh, 100px);
+  }
+  .folder-card:only-child .folder-art {
+    width: min(45%, 19dvh, 9rem);
+  }
+  .folder-card:only-child h2 {
+    font-size: 1.4rem;
+  }
+  .folder-card:only-child p {
+    font-size: 1rem;
+  }
+  .project-page:not(:has(.overview)) {
+    align-content: safe center;
+    text-align: center;
   }
   .topline {
     margin-bottom: 0.8rem;
@@ -951,11 +1093,21 @@ kbd {
   .topline a {
     font-size: 1em;
   }
+  .overview {
+    line-height: 1.5;
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+  }
   .overview h1 {
-    font-size: 1.75rem;
+    font-size: clamp(1.75rem, 7.5vw, 2rem);
+  }
+  .overview .links {
+    gap: 0 1.25em;
+    margin-top: 0.5em;
   }
   .details {
     font-size: 1rem;
+    line-height: 1.6;
   }
   .command-bar {
     gap: 0.25rem;
@@ -987,6 +1139,10 @@ kbd {
   }
 }
 @media (max-width: 560px) {
+  .help-page button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1005,6 +1161,21 @@ kbd {
   }
   .links {
     gap: 0 1.1em;
+  }
+  .bio .links {
+    gap: 0;
+  }
+  .bio .links a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3em;
+  }
+  .bio .links a::after {
+    bottom: calc(50% - 1.6em);
+  }
+  .bio .contact-icon {
+    width: 1.25em;
+    height: 1.25em;
   }
 }
 @media (max-width: 400px) {
@@ -1065,94 +1236,106 @@ kbd {
   }
 }
 @media (max-width: 700px) and (max-height: 819px) {
-  main {
-    padding-bottom: max(5px, env(safe-area-inset-bottom));
-  }
   .framed + footer {
     margin-top: 8px;
-  }
-  .sections {
-    margin-top: 2px;
-  }
-  .section {
-    padding-block: 0;
-  }
-  .bio {
-    font-size: 0.9rem;
-    padding-top: 1.1rem;
-  }
-  .about {
-    margin-top: 0.25em;
-  }
-  .bio .links {
-    margin-top: 0;
-  }
-  .portrait {
-    width: clamp(76px, calc(57dvh - 300px), 130px);
-  }
-  .branch {
-    font-size: 0.86rem;
-    padding-bottom: 0.22rem;
-  }
-  .section h2 {
-    font-size: 1.1rem;
   }
   #hint {
     margin-top: 0.32em;
   }
 }
-@media (max-width: 490px) {
-  .bio .links {
-    gap: 0;
-  }
-  .bio .links a {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.15em;
-  }
-  .bio .links a::after {
-    bottom: calc(50% - 1.5em);
-  }
-  .bio .contact-icon {
-    width: 1.25em;
-    height: 1.25em;
-  }
-}
-@container (max-width: 23rem) {
+@container (max-width: 22rem) {
   .resume-summary .org {
-    margin-left: calc(4px - var(--indent));
-    padding-right: 0;
+    margin-left: calc(-1 * var(--indent));
+    grid-template-columns: var(--indent) 1fr;
+    column-gap: 0;
+  }
+  .resume-summary .org > :is(img, svg) {
+    justify-self: center;
   }
   .resume-summary .org::before {
     content: none;
   }
 }
-@media (max-width: 400px) and (max-height: 655px) {
-  .profile .portrait {
-    width: 57px;
+@media (max-width: 700px) and (max-height: 740px) {
+  .section-page {
+    --org-spacing: 0.75rem;
   }
-}
-@media (max-width: 700px) and (max-height: 690px) {
-  .portrait {
-    width: 76px;
+  .section-page h1 {
+    margin-bottom: 0.45em;
+  }
+  .extra ul {
+    gap: 0.2rem;
+    line-height: 1.45;
+    margin-top: 0;
+  }
+  .folder-groups {
+    row-gap: 0.3rem;
+  }
+  .folder-groups .folder-card {
+    padding-block: 0.25rem;
+  }
+  .folder-groups .folder-art {
+    width: 52px;
+    margin-bottom: 0.25rem;
   }
   .profile {
     padding-inline: 0.6rem;
   }
   .bio {
-    font-size: 0.88rem;
+    font-size: 0.92rem;
+    padding-top: 1rem;
+    line-height: 1.4;
+  }
+  .about {
+    margin-block: 0.25em 0.1em;
+  }
+  .bio .links,
+  .portrait {
+    margin-top: 0.25rem;
+  }
+  .bio h1 {
+    font-size: clamp(1.8rem, 8vw, 2.1rem);
+  }
+}
+@media (max-width: 700px) and (max-height: 690px) {
+  .section-page:has(.hobby-gallery) h1 {
+    margin-bottom: 0.25em;
+  }
+  .extra:has(.hobby-gallery) {
+    padding: 0;
+  }
+  .hobby-art figcaption {
+    margin-top: 0.25rem;
+    line-height: 1.35;
+  }
+  .hobby-controls {
+    margin-top: 0;
   }
   .org.branch {
     line-height: 1.22;
   }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .theme-page p {
+    margin-block: 0.5rem;
+  }
+  main {
+    --top: max(1em, 18px);
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+  }
+  .bio {
+    padding-top: 0.8rem;
+    font-size: 0.88rem;
+  }
+  .bio .links,
+  .portrait,
   .sections {
     margin-top: 0;
   }
-  .sections {
-    --indent: 2.45rem;
-  }
-  .samples {
-    margin-left: -1.8rem;
+  .resume-summary .org {
+    margin-top: 0;
+    font-size: 0.85rem;
+    row-gap: 0;
   }
 }
 
@@ -1181,7 +1364,10 @@ kbd {
   }
   .section h2 {
     flex-wrap: wrap;
-    padding-right: 1.8rem;
+  }
+  .count {
+    font-size: 0.75em;
+    margin-left: 0.2em;
   }
   .section-page h1,
   .overview h1,

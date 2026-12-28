@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   BriefcaseBusiness,
-  ChevronRight,
   CodeXml,
   Folder,
   GraduationCap,
@@ -107,7 +106,24 @@ function SectionContent({ title }: { title: ProfilePage }) {
         </>
       );
     case "Experience":
-      return <p>Building, shipping, and designing software @ Rocket 🚀</p>;
+      return (
+        <>
+          <p>
+            I worked on the Rocket Pro Digital Experiences team, shipping full-stack features and
+            improving performance across three production codebases.
+          </p>
+          <p>
+            I also built and deployed an internal platform that helps employees share project ideas,
+            discover what others are working on, and collaborate across teams. I owned the
+            development from frontend to infrastructure and built tools to make projects
+            discoverable through AI.
+          </p>
+          <h2>
+            <span aria-hidden="true">❯ </span>Tech stack
+          </h2>
+          <p className="stack">TypeScript · React · Next.js · AWS · MCP</p>
+        </>
+      );
     case "Skills":
       return (
         <dl>
@@ -169,7 +185,6 @@ function SectionLink({ title, icon: Icon }: { title: ProfilePage; icon: LucideIc
         <h2>
           <Icon className="section-icon" aria-hidden="true" />
           {title}
-          <ChevronRight className="chevron" aria-hidden="true" />
         </h2>
       </Link>
     </section>
@@ -233,7 +248,6 @@ export default function Home({ showBack }: { showBack: boolean }) {
             <h2>
               <Folder className="section-icon" aria-hidden="true" />
               Projects <span className="count">({projects.length})</span>
-              <ChevronRight className="chevron" aria-hidden="true" />
             </h2>
             <div className="branch samples">
               {projectFolders.map((folder) => folder.title).join("  ·  ")}

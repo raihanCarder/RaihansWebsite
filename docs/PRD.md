@@ -6,11 +6,11 @@
 
 Help visitors understand who Raihan is, what he has built and how to reach him. The page should feel familiar to someone who uses a coding terminal and be just as easy to explore for someone who has never typed a command.
 
-| Visitor                         | What success looks like                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Recruiter                       | Can identify Raihan’s degree, current year, employer and internship dates from the opening page, then download the resume or send an email. |
-| Developer or technical reviewer | Can find a project, understand the problem it solves, inspect its stack and follow a link to the source, demo or submission.                |
-| Someone getting to know Raihan  | Can read his introduction, find his interests outside software and explore his work at their own pace.                                      |
+| Visitor                         | What success looks like                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Recruiter                       | Can find Raihan’s degree, current year, employer and internship dates, then download the resume or send an email.            |
+| Developer or technical reviewer | Can find a project, understand the problem it solves, inspect its stack and follow a link to the source, demo or submission. |
+| Someone getting to know Raihan  | Can read his introduction, find his interests outside software and explore his work at their own pace.                       |
 
 ## First impression
 
@@ -36,12 +36,12 @@ The sketch shows the default desktop layout. Bracketed labels mark the positions
   └─ [Rocket] Rocket Innovation Studio (Rocket Companies)   Sep 2026 – Present
             Software Developer Intern
   ────────────────────────────────────────────────────────────
-  Projects (9)                                               ›
+  Projects (9)
   └─ Awards  ·  Hackathons  ·  Personal  ·  School
   ────────────────────────────────────────────────────────────
-  Skills                                                     ›
+  Skills
   ────────────────────────────────────────────────────────────
-  Hobbies                                                    ›
+  Hobbies
 
   ❯ Jump to a section…                       [Theme]   [Help]
   ⌨ Fully navigable with keyboard
@@ -68,22 +68,28 @@ Each page has a shareable URL. Use `Page name | Raihan Carder` for the [document
 
 ## Home content and interactions
 
-| Section                              | Visible at first glance                                                                           | On interaction                                                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [About me](../specs/about.md)        | Name, introduction, location, portrait and icons on all five [contact links](../specs/contact.md) | Resume downloads the PDF. Profile links open their named destinations. Email opens a message addressed to Raihan.                    |
-| [Education](../specs/education.md)   | UofT logo, school, degree, 3rd year and 2024 – Present                                            | Show the same dates and year of study alongside the specialization, campus and coursework.                                           |
-| [Experience](../specs/experience.md) | Rocket logo, Rocket Innovation Studio (Rocket Companies), role and dates                          | Open the Experience page with the role description and a link to [Rocket Innovation Studio](https://www.rocketinnovationstudio.ca/). |
-| [Projects](../specs/projects.md)     | Total project count and all four folder names in directory order                                  | Open `~/projects`. The entire row, including the folder names, is one link to the directory.                                         |
-| [Skills](../specs/skills.md)         | Section heading and code icon                                                                     | Show the five categories in the skills spec without links. Preserve the resume order of both categories and items.                   |
-| [Hobbies](../specs/hobbies.md)       | Section heading and mountain icon                                                                 | Show a three-page ASCII gallery with personal captions.                                                                              |
+At widths up to 700 px, shorten three home rows. Education and Experience show the logo, organization name and dates. Projects shows its heading and total count. Keep the degree, year of study, job title, parent company and folder names on the corresponding pages.
 
-Each of the five home sections is a single full-row link with the same hover and keyboard focus styles. The focus ring surrounds the entire row, including the Education and Experience summaries. Projects, Skills and Hobbies each show a matching right chevron at the far edge of the clickable row. Skills and Hobbies show their content only on the destination page.
+On mobile, use the available height for the profile and five section links. Separate the introduction, contact links and portrait with clear gaps. Distribute the remaining space evenly across the rows. Keep the prompt directly below Hobbies and the keyboard hint above the bottom safe area. On short screens, reduce the portrait and spacing before letting the content scroll.
+
+The table describes the full desktop summaries.
+
+| Section                              | Visible at first glance                                                                           | On interaction                                                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [About me](../specs/about.md)        | Name, introduction, location, portrait and icons on all five [contact links](../specs/contact.md) | Resume downloads the PDF. Profile links open their named destinations. Email opens a message addressed to Raihan.     |
+| [Education](../specs/education.md)   | UofT logo, school, degree, 3rd year and 2024 – Present                                            | Show the same dates and year of study alongside the specialization, campus and coursework.                            |
+| [Experience](../specs/experience.md) | Rocket logo, Rocket Innovation Studio (Rocket Companies), role and dates                          | Show the team, work and tech stack with a link to [Rocket Innovation Studio](https://www.rocketinnovationstudio.ca/). |
+| [Projects](../specs/projects.md)     | Total project count and all four folder names in directory order                                  | Open `~/projects`. The entire row, including the folder names, is one link to the directory.                          |
+| [Skills](../specs/skills.md)         | Section heading and code icon                                                                     | Show the five categories in the skills spec without links. Preserve the resume order of both categories and items.    |
+| [Hobbies](../specs/hobbies.md)       | Section heading and mountain icon                                                                 | Show an ASCII gallery with personal captions.                                                                         |
+
+Each of the five home sections is a single full-row link with the same hover and keyboard focus styles. The focus ring surrounds the entire row, including the Education and Experience summaries. Skills and Hobbies show their content only on the destination page.
 
 ### Hobbies gallery
 
-Directly below the Hobbies heading, show Gym and Bouldering together first, then Travel, then Reading and Music together. Use the active theme colour for the drawings. Keep each pair on the same page and stack the illustrations on narrow screens.
+Directly below the Hobbies heading, show Gym and Bouldering together first, then Travel, then Reading and Music together. When the gallery is 560 px wide or narrower, show one hobby per page in the same order. Keep the current hobby visible when the layout changes. Use the active theme colour for the drawings.
 
-Place a short, smaller first-person caption under each title. Show the three favourite books as a ranked list.
+Place a short, smaller first-person caption under each title. Show the three favourite books as a ranked list. On single-hobby pages, reserve space for the tallest caption at the current width and text size so the frame, page controls and prompt stay in place.
 
 Centre the previous and next buttons around the page count below the captions. Cycle in both directions without changing the URL or moving focus. Announce the new page number and hobby titles to screen readers and hide the ASCII characters. Page Up and Page Down account for the height of the gallery controls so no caption lines are skipped.
 
@@ -194,7 +200,8 @@ Remember confirmed selections in local storage. Use Sky Blue when there is no va
 
 ### Search bar and scrolling
 
-- Place the search bar immediately after the last item or terminal frame in normal document flow. Leave any unused window space below the keyboard hint. Keep the keyboard hint directly beneath the input. Open suggestions above the input.
+- Place the search bar immediately after the last item or terminal frame in normal document flow. Keep the keyboard hint directly beneath the input and open suggestions above it. On desktop, leave unused window space below the hint.
+- At widths up to 700 px, fill the available height above the prompt on every page. Keep Back and any dates or counts above the scrolling content. Distribute extra space across course lists, skill groups, folders, gallery content and theme choices. Centre short entries such as Experience and single projects as a group. Keep the prompt and hint at the same height when changing pages.
 - Only when the search bar or hint would fall outside the viewport, limit the height of the content above them and let that content scroll. Show a vertical scrollbar when needed. Keep every line reachable without letting the search bar cover the content or requiring visitors to scroll the whole page.
 - Recalculate the available content height on resize and orientation change. Keep focused controls in view while navigating with Tab and arrow keys. Support wheel, touch and keyboard scrolling for long project descriptions. Give the Education and Skills panels a Tab stop when their content overflows.
 
@@ -215,10 +222,10 @@ Remember confirmed selections in local storage. Use Sky Blue when there is no va
 
 ### Release checks
 
-- [ ] On Hobbies, cycle through all three pages with the centred buttons. Verify wraparound, keyboard focus, page announcements and the stacked layout on phones.
-- [ ] At short and tall desktop and phone sizes, check every route. Short pages have no spacer before the search bar or unnecessary scrollbar. When a page overflows, the search bar and hint stay visible as the content scrolls. Resizing back to a tall window restores the natural layout.
+- [ ] On Hobbies, cycle through three pages on desktop and five single-hobby pages on phones. Check that the frame, controls and prompt stay in place between phone pages. Verify wraparound, keyboard focus, page announcements and that the current hobby stays visible on resize.
+- [ ] At short and tall desktop and phone sizes, check every route. On mobile, the terminal fills the space above the prompt, which stays in the same position across routes. On desktop, short pages keep their natural height. Verify that only overflowing content scrolls and the prompt and hint remain visible after rotation and resizing.
 - [ ] Open a long project, scroll to its final description and back, then return to the grid. Back, dates and the search bar stay visible throughout the project. The grid restores its folder focus and scroll position.
-- [ ] A visitor can find the degree, year of study, current employer, dates, resume and contact links directly on the home page.
+- [ ] On mobile, check that the profile and five rows fill the space above the prompt. Verify the school, employer, dates, project count, resume and contact links. Open Education, Experience and Projects to find the degree and year, job title and parent company, and folder names. Verify that desktop Home also shows those details.
 - [ ] One click on Projects opens Awards (2), Hackathons (5), Personal (1) and School (1) in that order. Verify nine distinct projects across the folders, each with a title and summary. Check-In Champions and SeniCare display award labels before opening and full award names inside.
 - [ ] Each project opens its own shareable page in one action. Its links match the [project reference](../specs/projects.md) across all 17 destinations.
 - [ ] Verify the document, Open Graph and Twitter titles and [page URLs](../specs/contact.md#website-references) in the production HTML and after navigation. Check that `/robots.txt` links to the [sitemap](../specs/about.md#page-titles-and-social-previews) and that both files load directly.
