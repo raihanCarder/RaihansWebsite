@@ -2,6 +2,12 @@
 
 This is a React, TypeScript and Vite portfolio with a terminal-style interface. Raihan owns the design. Follow his latest instructions and preserve existing decisions outside the requested change.
 
+## Design and web quality skills
+
+Use [Jakub Krehel’s skills](.agents/skills/better-interface/SKILL.md) for interface work. Prefer his guidance wherever the two collections overlap, including accessibility, contrast, motion and responsive layout. Use `better-interface` for a full design review and `better-accessibility` for keyboard, focus and screen reader checks. The approved design and release checks still apply.
+
+Use [Addy Osmani’s Web Quality Skills](.agents/plugins/web-quality-skills/skills/web-quality-audit/SKILL.md) for performance, Core Web Vitals, SEO, browser compatibility, security and Lighthouse measurements. For the accessibility portion of a web quality audit, use `better-accessibility` to interpret findings and guide fixes. Use `web-quality-skills:accessibility` only when explicitly requested.
+
 ## Workflow
 
 1. **Read before editing.** Read [the PRD](docs/PRD.md) for approved behaviour and release checks. Start with [the specs index](specs/README.md), then read the topic files under `specs/` for content, links and assets. The PRD’s original reset and OpenSpec removal are complete. Check `git status --short` and inspect the affected source files so you can preserve work already in progress.
