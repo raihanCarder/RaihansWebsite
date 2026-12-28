@@ -19,6 +19,8 @@ export const projects = [
     description:
       "Paint four distinct sensations on a rotatable body, replay daily check-ins, and compare changes across 45 body regions. Custom shaders distinguish each sensation. Evidence-validated Gemini summaries and printable reports help you prepare for appointments.",
     image: feelImage,
+    imageAlt:
+      "Pain marked on the upper arm and thigh of a 3D body, with controls for sensation and intensity.",
     width: 806,
     height: 452,
     skills: [
@@ -51,6 +53,8 @@ export const projects = [
     description:
       "Open destination packs drawn from live hotel inventory, compete in World Cup-style tournaments, and book recommended stays. Gemini summarizes the options and ElevenLabs provides match commentary.",
     image: checkinchampionsImage,
+    imageAlt:
+      "Two hotel cards face off on a football pitch as a goal puts the left team ahead 1–0.",
     width: 806,
     height: 435,
     skills: [
@@ -90,6 +94,8 @@ export const projects = [
     description:
       "Studio Mode lets you refine materials, roof type, and eco features after the initial concept is generated.",
     image: ecohomestudioImage,
+    imageAlt:
+      "A 3D farmhouse with rooftop solar panels and a sustainability score of 84 out of 100.",
     width: 1200,
     height: 649,
     skills: ["Next.js", "TypeScript", "React", "Tailwind", "Three.js", "Langchain", "Supabase"],
@@ -114,6 +120,8 @@ export const projects = [
     description:
       "Beacon uses your location to surface trusted providers, then helps you build a longer-term stability plan grounded in local services.",
     image: beaconImage,
+    imageAlt:
+      "A location field set to Downtown Toronto offers nearby support using the entered or current location.",
     width: 900,
     height: 486,
     skills: [
@@ -148,6 +156,8 @@ export const projects = [
     description:
       "Argus spots opportunities before agencies issue requests for proposals. It ranks startup matches using live signals and suggests next steps.",
     image: argusImage,
+    imageAlt:
+      "A globe of connected data points sits beside a ranked government contracting opportunity.",
     width: 1100,
     height: 621,
     skills: ["FastAPI", "Next.js", "React", "TypeScript", "Python", "Firebase", "Gemini API"],
@@ -176,6 +186,7 @@ export const projects = [
     description:
       "A guided screening conversation and camera-based biomarker signals help clinicians triage each check-in.",
     image: senicareImage,
+    imageAlt: "A clinical dashboard groups seniors by risk and flags one person for follow-up.",
     width: 768,
     height: 413,
     skills: ["React", "FastAPI", "TypeScript", "Python", "MongoDB", "Tailwind", "Gemini API"],
@@ -202,6 +213,7 @@ export const projects = [
     description:
       "The Android app supports asthma education, inhaler practice, symptom logs, and parent-approved sharing with clinicians.",
     image: smartairImage,
+    imageAlt: "The Smart Air wordmark above a stylized gust of wind.",
     width: 1200,
     height: 800,
     skills: ["Java", "Android SDK", "Firebase", "Agile", "Accessibility"],
@@ -221,6 +233,7 @@ export const projects = [
     summary: "Rate music and meet people who share your taste.",
     description: "Discover new music through other listeners’ ratings and shared listening tastes.",
     image: music4youImage,
+    imageAlt: "An album cover grid alongside options to view the app or create a profile.",
     width: 1024,
     height: 559,
     skills: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL"],
@@ -241,6 +254,7 @@ export const projects = [
     description:
       "Ez Form extracts the fields in a PDF, reads each question aloud, and captures spoken responses to generate the completed form.",
     image: ezformImage,
+    imageAlt: "A PDF upload area lets visitors choose a form to fill out by voice.",
     width: 1200,
     height: 685,
     skills: ["React", "TypeScript", "FastAPI", "Python", "Gemini API"],

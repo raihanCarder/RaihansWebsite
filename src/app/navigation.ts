@@ -8,7 +8,10 @@ const items = (root: ParentNode, selector = controls) =>
 
 function gridTarget(current: HTMLElement, grid: HTMLElement, key: string) {
   const folders = items(grid);
-  const columns = folders.filter((folder) => folder.offsetTop === folders[0].offsetTop).length;
+  const firstRow = folders[0].getBoundingClientRect().top;
+  const columns = folders.filter(
+    (folder) => folder.getBoundingClientRect().top === firstRow,
+  ).length;
   const index = folders.indexOf(current);
   const column = index % columns;
   if (key === "ArrowLeft") return column ? folders[index - 1] : current;
@@ -53,15 +56,18 @@ export function useKeyboard(escape: () => void) {
       }
       const current = document.activeElement as HTMLElement;
       if (["PageUp", "PageDown", "Home", "End"].includes(key)) {
-        // Native scrolling works inside the panel. Direct loads start with focus on the body.
-        if (current instanceof HTMLInputElement || current.closest(".scroll-area")) return;
+        if (current instanceof HTMLInputElement) return;
         const panel = document.querySelector<HTMLElement>(".scroll-area");
         if (!panel || panel.scrollHeight <= panel.clientHeight) return;
+        // Native page scrolling can skip lines behind the sticky gallery controls.
+        const galleryControls = panel.querySelector<HTMLElement>(".hobby-controls");
+        if (!galleryControls && panel.contains(current)) return;
         event.preventDefault();
         if (key === "Home" || key === "End") {
           panel.scrollTop = key === "Home" ? 0 : panel.scrollHeight;
         } else {
-          panel.scrollBy(0, panel.clientHeight * (key === "PageDown" ? 0.9 : -0.9));
+          const visibleHeight = panel.clientHeight - (galleryControls?.offsetHeight ?? 0);
+          panel.scrollBy(0, visibleHeight * (key === "PageDown" ? 0.9 : -0.9));
         }
         return;
       }
@@ -74,7 +80,7 @@ export function useKeyboard(escape: () => void) {
       if (grid) return focusControl(gridTarget(current, grid, key));
       const root = horizontal ? current.closest("[data-row]") : document;
       if (!root) return;
-      const list = items(root, controls + ",h1:focus");
+      const list = items(root, controls + ",h1:focus,.scroll-area:focus");
       const index = list.indexOf(current);
       const next = index < 0 ? (forward ? list[0] : list.at(-1)) : list[index + (forward ? 1 : -1)];
       focusControl(next);

@@ -20,7 +20,7 @@ The original 21 files are archived under `specs/assets/`. Dimensions are in pixe
 
 ## Project previews
 
-The [project descriptions](projects.md) link to the same images. The current image descriptions use each project name followed by “preview”.
+The [project descriptions](projects.md) link to the same images. Each preview has [alternative text](../src/data/projects.ts) describing the interface, illustration or result visible in that image.
 
 | File                                                             | Size       | Project                                              |
 | ---------------------------------------------------------------- | ---------- | ---------------------------------------------------- |

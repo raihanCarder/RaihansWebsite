@@ -18,7 +18,7 @@ export function Prompt({ run }: Run) {
   const choices = matches.length
     ? matches
     : [{ path: "/help", label: "Unknown command. Open Help" }];
-  const selected = open ? "option-" + index : undefined;
+  const selected = open ? "option-" + choices[index].path : undefined;
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -38,10 +38,14 @@ export function Prompt({ run }: Run) {
     if (selected) document.getElementById(selected)?.scrollIntoView({ block: "nearest" });
   }, [selected, term]);
 
-  function submit(path: string) {
+  function dismiss() {
     setOpen(false);
-    setText("");
     setUnknown(false);
+  }
+
+  function submit(path: string) {
+    dismiss();
+    setText("");
     setIndex(0);
     run(path, "prompt");
   }
@@ -63,7 +67,7 @@ export function Prompt({ run }: Run) {
       } else submit(choices[index].path);
     } else if (open && ["Escape", "ArrowUp", "ArrowDown"].includes(event.key)) {
       event.preventDefault();
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") dismiss();
       else
         setIndex(
           Math.max(0, Math.min(choices.length - 1, index + (event.key === "ArrowDown" ? 1 : -1))),
@@ -76,12 +80,15 @@ export function Prompt({ run }: Run) {
       <div className="command-bar" data-row="">
         <div className="command">
           <span aria-hidden="true">❯</span>
+          <label className="sr-only" htmlFor="prompt">
+            Jump to a section
+          </label>
           <input
             id="prompt"
             type="text"
             role="combobox"
-            aria-label="Jump to a section"
-            aria-describedby="hint"
+            aria-describedby={unknown ? "hint command-error" : "hint"}
+            aria-invalid={unknown || undefined}
             aria-expanded={open}
             aria-controls="commands"
             aria-autocomplete="list"
@@ -91,7 +98,7 @@ export function Prompt({ run }: Run) {
             spellCheck={false}
             placeholder="Jump to a section…"
             value={text}
-            onBlur={() => setOpen(false)}
+            onBlur={dismiss}
             onClick={() => setOpen(true)}
             onKeyDown={handleKey}
             onChange={(event) => {
@@ -105,7 +112,7 @@ export function Prompt({ run }: Run) {
             {choices.map(({ path, label }, i) => (
               <div
                 role="option"
-                id={"option-" + i}
+                id={"option-" + path}
                 key={path}
                 aria-selected={index === i}
                 onMouseDown={(e) => e.preventDefault()}
@@ -129,6 +136,9 @@ export function Prompt({ run }: Run) {
           <span>Help</span>
         </button>
       </div>
+      <span id="command-error" className="sr-only" role="status">
+        {unknown && "Unknown command. Press Enter to open Help or edit your command."}
+      </span>
       <p id="hint">
         <Keyboard aria-hidden="true" /> Fully navigable with keyboard
       </p>
@@ -137,8 +147,8 @@ export function Prompt({ run }: Run) {
 }
 
 const shortcuts = [
-  ["↑ ↓", "Move between controls or folder rows"],
-  ["← →", "Move across a row"],
+  ["↑ ↓", "Move between controls or folder rows", "Up and Down arrows"],
+  ["← →", "Move across a row", "Left and Right arrows"],
   ["Enter", "Open a link or confirm a choice"],
   ["Space", "Activate a button"],
   ["Esc", "Close suggestions or go back"],
@@ -152,10 +162,11 @@ export function Help({ run }: Run) {
       <section>
         <h1>Keyboard shortcuts</h1>
         <dl>
-          {shortcuts.map(([key, detail]) => (
+          {shortcuts.map(([key, detail, spokenKey]) => (
             <div key={key}>
               <dt>
-                <kbd>{key}</kbd>
+                <kbd aria-hidden={spokenKey ? true : undefined}>{key}</kbd>
+                {spokenKey && <span className="sr-only">{spokenKey}</span>}
               </dt>
               <dd>{detail}</dd>
             </div>
