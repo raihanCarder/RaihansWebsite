@@ -16,7 +16,10 @@ export function Directory({
     <>
       <header className="topline">
         <BackLink to={folder ? "/projects" : "/"} />
-        <h1>{folder?.summary ?? items.length + " folders"}</h1>
+        <h1>
+          <span className="sr-only">{folder?.title ?? "Projects"}, </span>
+          {folder?.summary ?? items.length + " folders"}
+        </h1>
       </header>
       <div
         className={folder ? "grid scroll-area" : "grid scroll-area folder-groups"}
@@ -26,16 +29,19 @@ export function Directory({
           const { slug, title, path, summary } = item;
           const award = "award" in item && item.award;
           return (
-            <Link
-              key={slug}
-              className="folder"
-              id={slug}
-              to={path}
-              aria-labelledby={slug + "-title"}
-              aria-describedby={slug + "-summary"}
-            >
-              <FolderArt slug={slug} />
-              <h2 id={slug + "-title"}>{title}</h2>
+            <div className="folder-card" key={slug}>
+              <Link
+                className="folder"
+                id={slug}
+                to={path}
+                aria-describedby={slug + "-summary"}
+                onFocus={(event) =>
+                  event.currentTarget.parentElement?.scrollIntoView({ block: "nearest" })
+                }
+              >
+                <FolderArt slug={slug} />
+                <h2>{title}</h2>
+              </Link>
               <div id={slug + "-summary"}>
                 <p>{summary}</p>
                 {award && (
@@ -45,7 +51,7 @@ export function Directory({
                   </span>
                 )}
               </div>
-            </Link>
+            </div>
           );
         })}
       </div>
@@ -94,7 +100,7 @@ export function Detail({ project, parent }: { project?: Project; parent: string 
                 src={project.image}
                 width={project.width}
                 height={project.height}
-                alt={project.title + " preview"}
+                alt={project.imageAlt}
               />
             </div>
             <div className="details">

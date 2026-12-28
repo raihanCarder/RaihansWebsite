@@ -85,7 +85,7 @@ Directly below the Hobbies heading, show Gym and Bouldering together first, then
 
 Place a short, smaller first-person caption under each title. Show the three favourite books as a ranked list.
 
-Centre the previous and next buttons around the page count below the captions. Cycle in both directions without changing the URL or moving focus. Announce the new page number and hobby titles to screen readers and hide the ASCII characters.
+Centre the previous and next buttons around the page count below the captions. Cycle in both directions without changing the URL or moving focus. Announce the new page number and hobby titles to screen readers and hide the ASCII characters. Page Up and Page Down account for the height of the gallery controls so no caption lines are skipped.
 
 ## Projects directory
 
@@ -139,7 +139,7 @@ Directly below the input, show a small Lucide `Keyboard` icon followed by **Full
 | `/theme`                                           | Palette icon labelled “Theme” | Open the colour chooser at `/theme`.                                                                                                                      |
 | `/help`                                            | Help button                   | Open `/help` with keyboard shortcuts and clickable commands. Scroll the Help content when needed, keeping Back, the prompt and the keyboard hint visible. |
 
-An unknown command keeps the visitor’s place and offers Help. Commands run locally from this fixed list. The portfolio has no shell access, AI chat service or command history requirement.
+An unknown command keeps the visitor’s place and offers Help. Announce the error and how to open Help when the visitor submits it. Commands run locally from this fixed list. The portfolio has no shell access, AI chat service or command history requirement.
 
 ### Arrow-key navigation
 
@@ -163,7 +163,7 @@ Keep Tab and Shift+Tab available in normal document order. Leave browser shortcu
 
 ### Focus highlight
 
-Give the focused section or folder a subtle fill in the active theme colour and a leading `❯` marker. Outline links and buttons with a 2 px accent ring, including individual links within a row. Use the same accent for the active suggestion or menu choice. Keep the marker or outline visible so focus is identifiable without colour.
+Give the focused section or folder a subtle fill in the active theme colour and a leading `❯` marker. Outline keyboard-focused links, buttons and page titles with a 2 px accent ring, including individual links within a row. Use the same accent for the active suggestion or menu choice. Keep the marker or outline visible so focus is identifiable without colour.
 
 When the prompt has focus by mouse, touch or keyboard, give the command bar a subtle charcoal background and leave the input free of an accent ring. Show the first letter of the empty prompt’s placeholder in a light block cursor. While typing, use the browser’s editing caret with a block shape where supported. Clear the background when focus leaves the input.
 
@@ -196,14 +196,14 @@ Remember confirmed selections in local storage. Use Sky Blue when there is no va
 
 - Place the search bar immediately after the last item or terminal frame in normal document flow. Leave any unused window space below the keyboard hint. Keep the keyboard hint directly beneath the input. Open suggestions above the input.
 - Only when the search bar or hint would fall outside the viewport, limit the height of the content above them and let that content scroll. Show a vertical scrollbar when needed. Keep every line reachable without letting the search bar cover the content or requiring visitors to scroll the whole page.
-- Recalculate the available content height on resize and orientation change. Keep focused controls in view while navigating with Tab and arrow keys. Support wheel, touch and keyboard scrolling for long project descriptions.
+- Recalculate the available content height on resize and orientation change. Keep focused controls in view while navigating with Tab and arrow keys. Support wheel, touch and keyboard scrolling for long project descriptions. Give the Education and Skills panels a Tab stop when their content overflows.
 
 ### Layout and accessibility
 
-- Target WCAG 2.2 AA. Use semantic headings, native buttons and links, visible focus, and expanded or collapsed states that screen readers announce. Treat adjacent logos as decorative when their names are already visible.
+- Target WCAG 2.2 AA. Use semantic headings, native buttons and links, visible focus, and expanded or collapsed states that screen readers announce. Treat adjacent logos and terminal markers as decorative. Describe each project screenshot and include the directory name with its count in the accessible heading.
 - Make every action usable by mouse, touch and keyboard. Provide touch targets of at least 44 × 44 CSS pixels. Keep essential information visible without hover.
 - Keep the introduction immediately readable. Avoid a startup sequence or typing delay. Honour reduced motion for scrolling, transitions and animations.
-- On narrow screens, allow the name and links to wrap, move dates below the organization name and scale the portrait down before it competes with the text. At 320 CSS pixels, keep the page free of horizontal scrolling.
+- On narrow screens, allow the name and links to wrap, move dates below the organization name and scale the portrait down before it competes with the text. At 320 CSS pixels, keep the page free of horizontal scrolling. Let longer paths wrap above Back and keep the content reachable when text is enlarged.
 - Reserve space for artwork and keep navigation usable while fonts or images load. A failed image must never hide text or links.
 
 ## Delivery and acceptance

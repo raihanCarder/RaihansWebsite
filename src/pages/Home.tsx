@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   BriefcaseBusiness,
   ChevronRight,
@@ -72,8 +72,8 @@ function ResumeLink({ education = false }: { education?: boolean }) {
   const Icon = education ? GraduationCap : BriefcaseBusiness;
   return (
     <section className="section resume-summary">
-      <Link className="section-preview" id={id} to={"/" + id} aria-labelledby={id + "-title"}>
-        <h2 id={id + "-title"}>
+      <Link className="section-preview" id={id} to={"/" + id}>
+        <h2>
           <Icon className="section-icon" aria-hidden="true" />
           {education ? "Education" : "Experience"}
         </h2>
@@ -125,12 +125,28 @@ function SectionContent({ title }: { title: ProfilePage }) {
 }
 
 export function SectionPage({ title }: { title: ProfilePage }) {
+  const panel = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    // Only the read-only pages need an extra Tab stop when their text overflows.
+    if (title !== "Education" && title !== "Skills") return;
+    const area = panel.current!;
+    const observer = new ResizeObserver(() => {
+      if (area.scrollHeight > area.clientHeight) area.tabIndex = 0;
+      else area.removeAttribute("tabindex");
+    });
+    observer.observe(area);
+    return () => {
+      observer.disconnect();
+      area.removeAttribute("tabindex");
+    };
+  }, [title]);
+
   return (
     <>
       <header className="topline">
         <BackLink />
       </header>
-      <article className="scroll-area section-page">
+      <article ref={panel} className="scroll-area section-page" aria-labelledby="section-title">
         <h1 id="section-title" tabIndex={-1}>
           {title}
         </h1>
