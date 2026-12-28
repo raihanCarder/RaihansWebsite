@@ -91,6 +91,7 @@ export function Detail({ project, parent }: { project?: Project; parent: string 
               </div>
               <img
                 className="preview"
+                fetchPriority="high"
                 src={project.image}
                 width={project.width}
                 height={project.height}

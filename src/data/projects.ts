@@ -5,7 +5,7 @@ import beaconImage from "../../specs/assets/projects/beacon.png";
 import argusImage from "../../specs/assets/projects/argus_dashboard.jpg";
 import senicareImage from "../../specs/assets/projects/Senicare.png";
 import smartairImage from "../../specs/assets/projects/smartAirPhoto.jpg";
-import music4youImage from "../../specs/assets/projects/music4you.png";
+import music4youImage from "../assets/music4you.webp";
 import ezformImage from "../../specs/assets/projects/ezFormPhoto.jpeg";
 
 export const projects = [
