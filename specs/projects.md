@@ -20,7 +20,9 @@ The entries follow the existing portfolio order. See the [skills index](skills.m
 
 ## Project folders
 
-Show these four folders at `~/projects` in the order below. Use the same names and order in the home page’s Projects row, separated by centred dots. Each project appears once. The original type and status are reference information only. Both hackathon winners appear exclusively in Awards.
+Show these four folders at `~/projects` in the order below. Use the same names and order in the desktop home page’s Projects row, separated by centred dots. On mobile, the home row shows only the Projects heading and total count. In the mobile directory, distribute folders across the available height and centre a single project in its group. Scroll overflowing folders within the frame.
+
+Each project appears once. The original type and status are reference information only. Both hackathon winners appear exclusively in Awards.
 
 | Folder     | Terminal path           | Projects                                                                                                  |
 | ---------- | ----------------------- | --------------------------------------------------------------------------------------------------------- |

@@ -10,7 +10,7 @@
 
 ## ASCII gallery
 
-The [gallery](../src/components/HobbyGallery.tsx) starts directly below the Hobbies heading.
+The [gallery](../src/components/HobbyGallery.tsx) starts directly below the Hobbies heading. At gallery widths of 560 px or less, show five pages in order — Gym, Bouldering, Travel, Reading and Music. Reserve enough room for the tallest caption at the current width and text size. On mobile, distribute extra space around the artwork and controls so the page buttons and prompt stay in place. Wider galleries group the same hobbies into three pages.
 
 1. [Gym](../src/assets/hobbies/gym.txt) pairs a dumbbell with a climber on the [Bouldering](../src/assets/hobbies/bouldering.txt) wall.
 2. [Travel](../src/assets/hobbies/travel.txt) shows a plane flying between clouds.

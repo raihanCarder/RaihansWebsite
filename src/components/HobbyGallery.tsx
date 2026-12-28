@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import travel from "../assets/hobbies/travel.txt?raw";
 import gym from "../assets/hobbies/gym.txt?raw";
@@ -12,7 +12,7 @@ type Hobby = {
   caption: ReactNode;
 };
 
-const pages: Hobby[][] = [
+const groupedPages: Hobby[][] = [
   [
     {
       label: "Gym",
@@ -77,9 +77,12 @@ const pages: Hobby[][] = [
     },
   ],
 ];
+const hobbies = groupedPages.flat();
+const singlePages = hobbies.map((hobby) => [hobby]);
 
-function HobbyArt({ label, art, caption }: Hobby) {
-  const lines = art.trimEnd().split("\n");
+function HobbyArt({ hobby, narrow }: { hobby: Hobby; narrow: boolean }) {
+  const captions = narrow ? hobbies : [hobby];
+  const lines = hobby.art.trimEnd().split("\n");
   const columns = Math.max(...lines.map((line) => line.length));
   // Each monospace cell is 10 units wide. Scale the complete drawing as one piece.
   return (
@@ -96,20 +99,37 @@ function HobbyArt({ label, art, caption }: Hobby) {
         ))}
       </svg>
       <figcaption>
-        <strong>{label}</strong>
-        {caption}
+        {captions.map((item) => (
+          <div key={item.label} aria-hidden={item !== hobby}>
+            <strong>{item.label}</strong>
+            {item.caption}
+          </div>
+        ))}
       </figcaption>
     </figure>
   );
 }
 
 export function HobbyGallery() {
-  const [page, setPage] = useState(0);
-  const current = pages[page];
   const gallery = useRef<HTMLElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  // Track the hobby so resizing keeps it visible in either layout.
+  const [selected, setSelected] = useState(groupedPages[0][0]);
+  const pages = narrow ? singlePages : groupedPages;
+  const page = pages.findIndex((group) => group.includes(selected));
+  const current = pages[page];
+
+  useLayoutEffect(() => {
+    const element = gallery.current!;
+    const updateLayout = () => setNarrow(element.getBoundingClientRect().width <= 560);
+    updateLayout();
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   function turn(direction: number) {
-    // A stacked pair can be taller than the panel. Start the next page at its first drawing.
+    // On short screens, start the next page at its first drawing.
     const panel = gallery.current?.closest(".scroll-area");
     if (
       panel &&
@@ -118,14 +138,15 @@ export function HobbyGallery() {
     ) {
       gallery.current.scrollIntoView({ block: "start" });
     }
-    setPage((index) => (index + direction + pages.length) % pages.length);
+    const next = (page + direction + pages.length) % pages.length;
+    setSelected(pages[next][0]);
   }
 
   return (
     <section ref={gallery} className="hobby-gallery" aria-label="Hobbies gallery">
       <div className="hobby-art">
         {current.map((hobby) => (
-          <HobbyArt key={hobby.label} {...hobby} />
+          <HobbyArt key={hobby.label} hobby={hobby} narrow={narrow} />
         ))}
       </div>
       <div className="hobby-controls" data-row="">

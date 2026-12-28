@@ -12,6 +12,8 @@
 | Current year       | 3rd year              |
 | Attendance         | 2024 – Present        |
 
+The mobile home row shows the university logo, name and attendance dates. Keep the degree and year of study on the Education page and in the desktop home row.
+
 ## Relevant coursework
 
 - Software design
